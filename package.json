@@ -40,6 +40,10 @@
       "types": "./build/src/semaphore/index.d.ts",
       "default": "./build/src/semaphore/index.js"
     },
+    "./sudoku": {
+      "types": "./build/src/sudoku/index.d.ts",
+      "default": "./build/src/sudoku/index.js"
+    },
     "./word-search": {
       "types": "./build/src/word-search/index.d.ts",
       "default": "./build/src/word-search/index.js"

@@ -361,6 +361,77 @@ decodeSemaphoreStream([SemaphoreEncoding.LetterH, SemaphoreEncoding.LetterI]); /
 | `SemaphoreDirection`                      | Enum     | Flag directions (Up, UpRight, Right, etc.)         |
 | `SemaphoreEncoding`                       | Enum     | Named semaphore encodings                          |
 
+## `puzzle-lib/sudoku`
+
+Sudoku solver with support for most popular variants. Includes conflict
+checker, exact provable-only solver, human-readable hint engine, and
+compact URL codec (6×6 and 9×9).
+
+```ts
+import {
+  createEmptyPuzzle,
+  decodePuzzleFromParam,
+  encodePuzzleToParam,
+  findConflicts,
+  getActiveVariantTags,
+  getNextMove,
+  isPuzzleSolved,
+  solveProvable,
+} from "puzzle-lib/sudoku";
+import type {
+  HintResult,
+  SolveProvableResult,
+  SudokuPuzzle,
+} from "puzzle-lib/sudoku";
+
+const puzzle = createEmptyPuzzle(9);
+puzzle.antiKnight = true;
+const encoded = encodePuzzleToParam(puzzle);
+const decoded = decodePuzzleFromParam(encoded);
+const hint = getNextMove(decoded, decoded.givens);
+const solved = solveProvable(decoded, decoded.givens);
+```
+
+| Export                                                        | Type      | Description                                                                  |
+| ------------------------------------------------------------- | --------- | ---------------------------------------------------------------------------- |
+| `createEmptyPuzzle(size?)`                                    | Function  | Create a blank 6×6 or 9×9 puzzle (`kropkiMode`/`xvMode` default to `'none'`) |
+| `clonePuzzle(puzzle)`                                         | Function  | Deep-clone a `SudokuPuzzle`                                                  |
+| `createEmptySolveState(size?)`                                | Function  | Create blank solve state (values, center marks, edge marks, colors)          |
+| `cloneSolveState(state)`                                      | Function  | Deep-clone a solve state                                                     |
+| `getEffectiveBoard(puzzle, solveState?)`                      | Function  | Merge givens and user-entered values into a flat board array                 |
+| `findConflicts(puzzle, board)`                                | Function  | Validate a board against standard and all active variant rules               |
+| `hasConflicts(report)`                                        | Function  | Return `true` when any conflict set in a `ConflictReport` is non-empty       |
+| `isPuzzleSolved(puzzle, board)`                               | Function  | Return `true` when all cells are valid (`1..size`) with no conflicts         |
+| `isKropkiActive(puzzle)` / `isXvActive(puzzle)`               | Function  | Check whether Kropki or XV constraints are actively enabled on a puzzle      |
+| `getActiveVariantTags(puzzle)`                                | Function  | Return human-readable tags for enabled variants                              |
+| `getVisiblePeers(puzzle, idx, options?)`                      | Function  | Return peer cell indices visible from `idx`                                  |
+| `getUnits(size)`                                              | Function  | Return row, column, and box index arrays                                     |
+| `getBoxDims(size)`                                            | Function  | Return `{boxRows, boxCols}` for 6×6 (`2×3`) or 9×9 (`3×3`)                   |
+| `maxSandwichSum(size)`                                        | Function  | Return maximum possible sandwich sum for a grid size                         |
+| `idxOf(row, col, size)` / `rcOf(idx, size)`                   | Function  | Convert between `{row, col}` and flat cell index                             |
+| `cellName(idx, size)`                                         | Function  | Format a cell index as `R{row}C{col}` (1-based)                              |
+| `boxIndexOf(row, col, size)`                                  | Function  | Return 0-based box index for `(row, col)`                                    |
+| `quadrupleCells(row, col, size)`                              | Function  | Return the 4 cell indices surrounding an interior vertex                     |
+| `splitLineIntoRegionSegments(line, size)`                     | Function  | Split a cell path into contiguous box segments                               |
+| `edgeKey(r1, c1, r2, c2)` / `parseEdgeKey(k, sz)`             | Function  | Build/parse canonical orthogonal edge keys (`h:row,col` / `v:row,col`)       |
+| `allOrthogonalEdges(size)`                                    | Function  | List all interior orthogonal edges                                           |
+| `satisfiesKropki(a, b, mark, fullMode)`                       | Function  | Check Kropki dot / negative constraint compatibility                         |
+| `satisfiesXV(a, b, mark, fullMode)`                           | Function  | Check XV mark / negative constraint compatibility                            |
+| `maskToDigits(mask, size?)` / `countBits(mask)`               | Function  | Candidate bitmask helpers                                                    |
+| `MOD3_PERMS`                                                  | Constant  | All 6 permutations of `[0, 1, 2]` for modular lines                          |
+| `encodePuzzleToParam(puzzle)`                                 | Function  | Compress and Base64URL-encode a puzzle (`1c...` or `1r...`)                  |
+| `decodePuzzleFromParam(param)`                                | Function  | Decode a URL parameter string back into a `SudokuPuzzle`                     |
+| `solveProvable(puzzle, board, options?)`                      | Function  | Fill only cells identical across all valid solutions (never guesses)         |
+| `getNextMove(puzzle, board)`                                  | Function  | Return and explain the simplest logical next move or report board status     |
+| `SudokuPuzzle` / `SolveState` / `GridSize`                    | Type      | Core puzzle and solver state types                                           |
+| `KropkiMode` / `XvMode` / `KropkiMark` / `XvMark`             | Type      | Kropki and XV mode/mark union types (`'none' \| 'partial' \| 'full'`)        |
+| `BoxDims` / `CellCoords` / `EdgeDir` / `EdgeInfo`             | Type      | Grid geometry and edge metadata types                                        |
+| `Units` / `VisiblePeersOptions`                               | Interface | Unit groupings and peer lookup options                                       |
+| `KillerCage` / `ArrowConstraint` / `QuadrupleConstraint`      | Interface | Variant constraint descriptor interfaces                                     |
+| `ConflictReport`                                              | Interface | Structured conflict report across cells, edges, quadruples, and sandwiches   |
+| `SolvedCell` / `SolveProvableOptions` / `SolveProvableResult` | Interface | Solver options and result types for `solveProvable`                          |
+| `HintType` / `HintResult`                                     | Type      | Result type for `getNextMove`                                                |
+
 ## `puzzle-lib/word-search`
 
 Word search grid solver.

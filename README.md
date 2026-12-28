@@ -56,6 +56,23 @@ import { lookupBrailleEncoding } from "puzzle-lib/braille";
 const result = lookupBrailleEncoding(0b101010);
 ```
 
+```ts
+import {
+  createEmptyPuzzle,
+  decodePuzzleFromParam,
+  encodePuzzleToParam,
+  getNextMove,
+  solveProvable,
+} from "puzzle-lib/sudoku";
+
+// Create, encode, decode, and solve a variant Sudoku puzzle
+const puzzle = createEmptyPuzzle(9);
+const param = encodePuzzleToParam(puzzle);
+const decoded = decodePuzzleFromParam(param);
+const hint = getNextMove(decoded, decoded.givens);
+const result = solveProvable(decoded, decoded.givens);
+```
+
 ## Modules
 
 | Module      | Import path              | Description                                               |
@@ -72,6 +89,7 @@ const result = lookupBrailleEncoding(0b101010);
 | Pigpen      | `puzzle-lib/pigpen`      | Pigpen cipher encoding/decoding                           |
 | Resistor    | `puzzle-lib/resistor`    | Resistor color code calculator                            |
 | Semaphore   | `puzzle-lib/semaphore`   | Flag semaphore encoding/decoding                          |
+| Sudoku      | `puzzle-lib/sudoku`      | Variant Sudoku model, solver, hints, and URL codec        |
 | Word Search | `puzzle-lib/word-search` | Word search grid solver                                   |
 
 See [docs/API.md](docs/API.md) for the full API reference.
