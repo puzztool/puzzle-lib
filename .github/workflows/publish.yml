@@ -4,30 +4,68 @@ on:
   release:
     types: [published]
 
+permissions: {}
+
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
-    environment: NPM Publish
     permissions:
       contents: read
-      id-token: write
+    outputs:
+      tarball: ${{ steps.pack.outputs.tarball }}
+      tag: ${{ steps.pack.outputs.tag }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Use Node.js 24.x
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24.x
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npm run lint
       - run: npm run format:check
       - run: npm run build
       - run: npm test
-      - name: Determine npm tag
-        id: npm-tag
+      - name: Pack tarball and determine npm tag
+        id: pack
         run: |
+          mkdir -p dist-tarball
+          TARBALL=$(basename "$(npm pack --ignore-scripts --pack-destination dist-tarball | tail -n 1)")
+          echo "tarball=$TARBALL" >> "$GITHUB_OUTPUT"
           VERSION=$(node -p "require('./package.json').version")
           if [[ "$VERSION" == *-* ]]; then
             echo "tag=next" >> "$GITHUB_OUTPUT"
           else
             echo "tag=latest" >> "$GITHUB_OUTPUT"
           fi
-      - run: npm publish --access public --tag ${{ steps.npm-tag.outputs.tag }}
+      - name: Upload package tarball
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: npm-tarball
+          path: dist-tarball/*.tgz
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: NPM Publish
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Use Node.js 24.x
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.x
+      - name: Download package tarball
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: npm-tarball
+          path: dist-tarball
+      - name: Publish to npm
+        env:
+          NPM_TAG: ${{ needs.build.outputs.tag }}
+          TARBALL: ${{ needs.build.outputs.tarball }}
+        run: npm publish "dist-tarball/$TARBALL" --access public --tag "$NPM_TAG"
