@@ -1,9 +1,9 @@
-import {CharacterImage} from '../common/character-image.js';
-import {InlineSvg} from '../common/inline-svg.js';
+import { CharacterImage } from "../common/character-image.js";
+import { InlineSvg } from "../common/inline-svg.js";
 
 export const NAVAL_FLAGS: readonly CharacterImage[] = [
   new CharacterImage(
-    'A',
+    "A",
     new InlineSvg(
       `<path d="M 18,18 H 162 L 126,90 L 162,162 H 18 z" fill="#000094"/>
       <rect x="18" y="18" width="72" height="144" fill="#fff"/>
@@ -13,7 +13,7 @@ export const NAVAL_FLAGS: readonly CharacterImage[] = [
     ),
   ),
   new CharacterImage(
-    'B',
+    "B",
     new InlineSvg(
       '<path d="M 18,18 H 162 L 126,90 L 162,162 H 18 z" fill="#f00" stroke="#000" stroke-width="3.75" stroke-linejoin="round"/>',
       180,
@@ -21,7 +21,7 @@ export const NAVAL_FLAGS: readonly CharacterImage[] = [
     ),
   ),
   new CharacterImage(
-    'C',
+    "C",
     new InlineSvg(
       `<rect x="18" y="18" width="144" height="144" fill="#000094"/>
       <rect x="18" y="46.8" width="144" height="86.4" fill="#fff"/>
@@ -32,7 +32,7 @@ export const NAVAL_FLAGS: readonly CharacterImage[] = [
     ),
   ),
   new CharacterImage(
-    'D',
+    "D",
     new InlineSvg(
       `<rect x="18" y="18" width="144" height="144" fill="#fc0"/>
       <rect x="18" y="54" width="144" height="72" fill="#000094"/>
@@ -42,7 +42,7 @@ export const NAVAL_FLAGS: readonly CharacterImage[] = [
     ),
   ),
   new CharacterImage(
-    'E',
+    "E",
     new InlineSvg(
       `<rect x="18" y="18" width="144" height="144" fill="#000094"/>
       <rect x="18" y="90" width="144" height="72" fill="#f00"/>
@@ -52,7 +52,7 @@ export const NAVAL_FLAGS: readonly CharacterImage[] = [
     ),
   ),
   new CharacterImage(
-    'F',
+    "F",
     new InlineSvg(
       `<rect x="18" y="18" width="144" height="144" fill="#fff"/>
       <path d="M 90,18 l 72,72 l -72,72 l -72,-72 z" fill="#f00"/>
@@ -62,7 +62,7 @@ export const NAVAL_FLAGS: readonly CharacterImage[] = [
     ),
   ),
   new CharacterImage(
-    'G',
+    "G",
     new InlineSvg(
       `<path fill="#000094" d="m18,18h144v144H18"/>
       <path stroke="#FC0" stroke-width="24" d="m30,18v144m48,0V18m48,0v144"/>
@@ -72,7 +72,7 @@ export const NAVAL_FLAGS: readonly CharacterImage[] = [
     ),
   ),
   new CharacterImage(
-    'H',
+    "H",
     new InlineSvg(
       `<rect x="18" y="18" width="144" height="144" fill="#f00"/>
       <rect x="18" y="18" width="72" height="144" fill="#fff"/>
@@ -82,7 +82,7 @@ export const NAVAL_FLAGS: readonly CharacterImage[] = [
     ),
   ),
   new CharacterImage(
-    'I',
+    "I",
     new InlineSvg(
       `<rect x="18" y="18" width="144" height="144" fill="#fc0"/>
       <circle cx="90" cy="90" r="36" fill="#000"/>
@@ -92,7 +92,7 @@ export const NAVAL_FLAGS: readonly CharacterImage[] = [
     ),
   ),
   new CharacterImage(
-    'J',
+    "J",
     new InlineSvg(
       `<rect x="18" y="18" width="144" height="144" fill="#000094"/>
       <rect x="18" y="66" width="144" height="48" fill="#fff"/>
@@ -102,7 +102,7 @@ export const NAVAL_FLAGS: readonly CharacterImage[] = [
     ),
   ),
   new CharacterImage(
-    'K',
+    "K",
     new InlineSvg(
       `<rect x="18" y="18" width="144" height="144" fill="#000094"/>
       <rect x="18" y="18" width="72" height="144" fill="#fc0"/>
@@ -112,7 +112,7 @@ export const NAVAL_FLAGS: readonly CharacterImage[] = [
     ),
   ),
   new CharacterImage(
-    'L',
+    "L",
     new InlineSvg(
       `<rect x="16" y="16" width="148" height="148" rx="2"/>
       <path fill="#FC0" d="m20,20h70v140h70V90H20"/>`,
@@ -121,7 +121,7 @@ export const NAVAL_FLAGS: readonly CharacterImage[] = [
     ),
   ),
   new CharacterImage(
-    'M',
+    "M",
     new InlineSvg(
       `<clipPath id="c">
       <path d="M 18,18 H 162 V 162 H 18 z"/>
@@ -134,7 +134,7 @@ export const NAVAL_FLAGS: readonly CharacterImage[] = [
     ),
   ),
   new CharacterImage(
-    'N',
+    "N",
     new InlineSvg(
       `<rect x="18" y="18" width="144" height="144" fill="#fff"/>
       <path d="M 18,18 H 54 V 162 H 90 V 18 H 126 V 162 H 162 V 126 H 18 V 90 H 162 V 54 H 18 z" fill="#000094"/>
@@ -144,7 +144,7 @@ export const NAVAL_FLAGS: readonly CharacterImage[] = [
     ),
   ),
   new CharacterImage(
-    'O',
+    "O",
     new InlineSvg(
       `<rect x="18" y="18" width="144" height="144" fill="#fc0"/>
       <path d="M 18,18 H 162 V 162 z" fill="#f00"/>
@@ -154,7 +154,7 @@ export const NAVAL_FLAGS: readonly CharacterImage[] = [
     ),
   ),
   new CharacterImage(
-    'P',
+    "P",
     new InlineSvg(
       `<rect x="18" y="18" width="144" height="144" fill="#000094"/>
       <rect x="54" y="54" width="72" height="72" fill="#fff"/>
@@ -164,7 +164,7 @@ export const NAVAL_FLAGS: readonly CharacterImage[] = [
     ),
   ),
   new CharacterImage(
-    'Q',
+    "Q",
     new InlineSvg(
       `<rect x="18" y="18" width="144" height="144" fill="#fc0"/>
       <path d="M 18,18 H 162 V 162 H 18 z" fill="none" stroke="#000" stroke-width="3.75" stroke-linejoin="round"/>`,
@@ -173,7 +173,7 @@ export const NAVAL_FLAGS: readonly CharacterImage[] = [
     ),
   ),
   new CharacterImage(
-    'R',
+    "R",
     new InlineSvg(
       `<rect x="18" y="18" width="144" height="144" fill="#f00"/>
       <path d="M 90,18 V 162 M 18,90 H 162" stroke="#fc0" stroke-width="36"/>
@@ -183,7 +183,7 @@ export const NAVAL_FLAGS: readonly CharacterImage[] = [
     ),
   ),
   new CharacterImage(
-    'S',
+    "S",
     new InlineSvg(
       `<rect x="18" y="18" width="144" height="144" fill="#fff"/>
       <rect x="54" y="54" width="72" height="72" fill="#000094"/>
@@ -193,7 +193,7 @@ export const NAVAL_FLAGS: readonly CharacterImage[] = [
     ),
   ),
   new CharacterImage(
-    'T',
+    "T",
     new InlineSvg(
       `<rect x="18" y="18" width="144" height="144" fill="#000094"/>
       <rect x="18" y="18" width="96" height="144" fill="#fff"/>
@@ -204,7 +204,7 @@ export const NAVAL_FLAGS: readonly CharacterImage[] = [
     ),
   ),
   new CharacterImage(
-    'U',
+    "U",
     new InlineSvg(
       `<rect x="18" y="18" width="144" height="144" fill="#ffffff"/>
       <path d="M 18,18 H 90 V 90 H 18 z" fill="#ff0000"/>
@@ -215,7 +215,7 @@ export const NAVAL_FLAGS: readonly CharacterImage[] = [
     ),
   ),
   new CharacterImage(
-    'V',
+    "V",
     new InlineSvg(
       `<clipPath id="c">
       <path d="M 18,18 H 162 V 162 H 18 z"/>
@@ -228,7 +228,7 @@ export const NAVAL_FLAGS: readonly CharacterImage[] = [
     ),
   ),
   new CharacterImage(
-    'W',
+    "W",
     new InlineSvg(
       `<rect x="18" y="18" width="144" height="144" fill="#000094"/>
       <rect x="42" y="42" width="96" height="96" fill="#fff"/>
@@ -239,7 +239,7 @@ export const NAVAL_FLAGS: readonly CharacterImage[] = [
     ),
   ),
   new CharacterImage(
-    'X',
+    "X",
     new InlineSvg(
       `<rect x="18" y="18" width="144" height="144" fill="#fff"/>
       <path d="M 90,18 V 162 M 18,90 H 162" stroke="#000094" stroke-width="36"/>
@@ -249,7 +249,7 @@ export const NAVAL_FLAGS: readonly CharacterImage[] = [
     ),
   ),
   new CharacterImage(
-    'Y',
+    "Y",
     new InlineSvg(
       `<clipPath id="c"><path d="m18,18h144v144H18"/></clipPath>
       <path fill="#FC0" d="m18,18h144v144H18"/>
@@ -260,7 +260,7 @@ export const NAVAL_FLAGS: readonly CharacterImage[] = [
     ),
   ),
   new CharacterImage(
-    'Z',
+    "Z",
     new InlineSvg(
       `<rect x="18" y="18" width="144" height="144" fill="#fc0"/>
       <path d="M 18,18 V 162 H 162 z" fill="#000"/>
@@ -275,6 +275,6 @@ export const NAVAL_FLAGS: readonly CharacterImage[] = [
 
 export function getNavalFlag(character: string): CharacterImage | undefined {
   return NAVAL_FLAGS.find(
-    ch => ch.character.toUpperCase() === character.toUpperCase(),
+    (ch) => ch.character.toUpperCase() === character.toUpperCase(),
   );
 }

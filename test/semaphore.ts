@@ -1,4 +1,4 @@
-import {describe, it, expect} from 'vitest';
+import { describe, it, expect } from "vitest";
 import {
   addSemaphoreDirection,
   decodeSemaphoreStream,
@@ -12,43 +12,43 @@ import {
   semaphoreDirectionToDegrees,
   SemaphoreDirection,
   SemaphoreEncoding,
-} from '../src/semaphore/index.js';
+} from "../src/semaphore/index.js";
 
-describe('Semaphore', () => {
-  describe('lookupSemaphoreEncoding', () => {
-    it('Char Matches', () => {
+describe("Semaphore", () => {
+  describe("lookupSemaphoreEncoding", () => {
+    it("Char Matches", () => {
       const aResult = lookupSemaphoreEncoding(
         (SemaphoreDirection.SouthWest |
           SemaphoreDirection.South) as SemaphoreEncoding,
       );
-      expect(aResult.exactString).toBe('A/1');
+      expect(aResult.exactString).toBe("A/1");
 
       const iResult = lookupSemaphoreEncoding(SemaphoreEncoding.Number9);
-      expect(iResult.exactString).toBe('I/9');
+      expect(iResult.exactString).toBe("I/9");
 
       const qResult = lookupSemaphoreEncoding(
         (SemaphoreDirection.West |
           SemaphoreDirection.NorthEast) as SemaphoreEncoding,
       );
-      expect(qResult.exactString).toBe('Q');
+      expect(qResult.exactString).toBe("Q");
 
       const zResult = lookupSemaphoreEncoding(
         (SemaphoreDirection.SouthEast |
           SemaphoreDirection.East) as SemaphoreEncoding,
       );
-      expect(zResult.exactString).toBe('Z');
+      expect(zResult.exactString).toBe("Z");
     });
 
-    it('No Matches', () => {
+    it("No Matches", () => {
       const result = lookupSemaphoreEncoding(
         SemaphoreDirection.South as number as SemaphoreEncoding,
       );
-      expect(result.exactString).toBe('');
+      expect(result.exactString).toBe("");
     });
   });
 
-  describe('Direction helpers', () => {
-    it('addSemaphoreDirection', () => {
+  describe("Direction helpers", () => {
+    it("addSemaphoreDirection", () => {
       let enc = SemaphoreEncoding.None;
       enc = addSemaphoreDirection(
         enc,
@@ -57,13 +57,13 @@ describe('Semaphore', () => {
       expect(hasSemaphoreDirection(enc, SemaphoreDirection.South)).toBe(true);
 
       enc = addSemaphoreDirection(enc, SemaphoreDirection.SouthWest);
-      expect(lookupSemaphoreEncoding(enc).exactString).toBe('A/1');
+      expect(lookupSemaphoreEncoding(enc).exactString).toBe("A/1");
     });
 
-    it('removeSemaphoreDirection', () => {
+    it("removeSemaphoreDirection", () => {
       let enc = (SemaphoreDirection.SouthWest |
         SemaphoreDirection.SouthEast) as SemaphoreEncoding;
-      expect(lookupSemaphoreEncoding(enc).exactString).toBe('N');
+      expect(lookupSemaphoreEncoding(enc).exactString).toBe("N");
 
       enc = removeSemaphoreDirection(enc, SemaphoreDirection.SouthEast);
       expect(hasSemaphoreDirection(enc, SemaphoreDirection.SouthEast)).toBe(
@@ -74,7 +74,7 @@ describe('Semaphore', () => {
       );
     });
 
-    it('hasSemaphoreDirection', () => {
+    it("hasSemaphoreDirection", () => {
       const enc = (SemaphoreDirection.West |
         SemaphoreDirection.East) as SemaphoreEncoding;
       expect(hasSemaphoreDirection(enc, SemaphoreDirection.West)).toBe(true);
@@ -82,15 +82,15 @@ describe('Semaphore', () => {
       expect(hasSemaphoreDirection(enc, SemaphoreDirection.North)).toBe(false);
     });
 
-    it('directionsToEncoding', () => {
+    it("directionsToEncoding", () => {
       const enc = directionsToEncoding([
         SemaphoreDirection.West,
         SemaphoreDirection.East,
       ]);
-      expect(lookupSemaphoreEncoding(enc).exactString).toBe('R');
+      expect(lookupSemaphoreEncoding(enc).exactString).toBe("R");
     });
 
-    it('addSemaphoreDirection caps at two directions', () => {
+    it("addSemaphoreDirection caps at two directions", () => {
       let enc = addSemaphoreDirection(
         SemaphoreEncoding.None,
         SemaphoreDirection.North,
@@ -103,7 +103,7 @@ describe('Semaphore', () => {
       expect(hasSemaphoreDirection(enc, SemaphoreDirection.North)).toBe(false);
     });
 
-    it('directionsToEncoding caps at two directions', () => {
+    it("directionsToEncoding caps at two directions", () => {
       const enc = directionsToEncoding([
         SemaphoreDirection.North,
         SemaphoreDirection.East,
@@ -116,8 +116,8 @@ describe('Semaphore', () => {
     });
   });
 
-  describe('Degrees', () => {
-    it('semaphoreDirectionToDegrees', () => {
+  describe("Degrees", () => {
+    it("semaphoreDirectionToDegrees", () => {
       expect(semaphoreDirectionToDegrees(SemaphoreDirection.North)).toBe(0);
       expect(semaphoreDirectionToDegrees(SemaphoreDirection.SouthEast)).toBe(
         135,
@@ -132,25 +132,25 @@ describe('Semaphore', () => {
       ).toBeUndefined();
     });
 
-    it('degreesToSemaphoreDirection', () => {
+    it("degreesToSemaphoreDirection", () => {
       expect(degreesToSemaphoreDirection(0)).toBe(SemaphoreDirection.North);
       expect(degreesToSemaphoreDirection(135)).toBe(
         SemaphoreDirection.SouthEast,
       );
     });
 
-    it('Full rotation cases', () => {
+    it("Full rotation cases", () => {
       expect(degreesToSemaphoreDirection(1080)).toBe(SemaphoreDirection.North);
       expect(degreesToSemaphoreDirection(1260)).toBe(SemaphoreDirection.South);
     });
 
-    it('getEncodingDegrees with two directions', () => {
+    it("getEncodingDegrees with two directions", () => {
       const enc = (SemaphoreDirection.North |
         SemaphoreDirection.SouthEast) as SemaphoreEncoding;
       expect(getEncodingDegrees(enc)).toEqual([0, 135]);
     });
 
-    it('getEncodingDegrees with one direction', () => {
+    it("getEncodingDegrees with one direction", () => {
       const enc = addSemaphoreDirection(
         SemaphoreEncoding.None,
         SemaphoreDirection.West,
@@ -158,7 +158,7 @@ describe('Semaphore', () => {
       expect(getEncodingDegrees(enc)).toEqual([270, undefined]);
     });
 
-    it('getEncodingDegrees with no directions', () => {
+    it("getEncodingDegrees with no directions", () => {
       expect(getEncodingDegrees(SemaphoreEncoding.None)).toEqual([
         undefined,
         undefined,
@@ -166,8 +166,8 @@ describe('Semaphore', () => {
     });
   });
 
-  describe('Encoding', () => {
-    it('Letters match numbers', () => {
+  describe("Encoding", () => {
+    it("Letters match numbers", () => {
       expect(SemaphoreEncoding.LetterA).toBe(SemaphoreEncoding.Number1);
       expect(SemaphoreEncoding.LetterB).toBe(SemaphoreEncoding.Number2);
       expect(SemaphoreEncoding.LetterC).toBe(SemaphoreEncoding.Number3);
@@ -181,40 +181,40 @@ describe('Semaphore', () => {
     });
   });
 
-  describe('Stream', () => {
-    it('decodeSemaphoreStream', () => {
+  describe("Stream", () => {
+    it("decodeSemaphoreStream", () => {
       const result = decodeSemaphoreStream([
         SemaphoreEncoding.LetterA,
         SemaphoreEncoding.None,
         SemaphoreEncoding.LetterB,
       ]);
-      expect(result).toBe('A B');
+      expect(result).toBe("A B");
     });
 
-    it('encodeSemaphoreStream basic', () => {
-      expect(encodeSemaphoreStream('ABC')).toEqual([
+    it("encodeSemaphoreStream basic", () => {
+      expect(encodeSemaphoreStream("ABC")).toEqual([
         SemaphoreEncoding.LetterA,
         SemaphoreEncoding.LetterB,
         SemaphoreEncoding.LetterC,
       ]);
     });
 
-    it('encodeSemaphoreStream unknown character becomes None', () => {
-      expect(encodeSemaphoreStream('A~B')).toEqual([
+    it("encodeSemaphoreStream unknown character becomes None", () => {
+      expect(encodeSemaphoreStream("A~B")).toEqual([
         SemaphoreEncoding.LetterA,
         SemaphoreEncoding.None,
         SemaphoreEncoding.LetterB,
       ]);
     });
 
-    it('decodeSemaphoreStream with number mode', () => {
+    it("decodeSemaphoreStream with number mode", () => {
       const result = decodeSemaphoreStream([
         SemaphoreEncoding.FormattingNumber,
         SemaphoreEncoding.LetterA,
         SemaphoreEncoding.None,
         SemaphoreEncoding.LetterB,
       ]);
-      expect(result).toBe('#1 B');
+      expect(result).toBe("#1 B");
     });
   });
 });

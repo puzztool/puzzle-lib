@@ -1,4 +1,4 @@
-import {InlineSvg} from './inline-svg.js';
+import { InlineSvg } from "./inline-svg.js";
 
 export class CharacterImage {
   readonly character: string;

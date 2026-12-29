@@ -1,5 +1,5 @@
-import {scoreNextLetter} from '../ngrams/ngrams.js';
-import {LETTER_TO_DIGIT, PHONE_MAPPING} from './phone-mapping.js';
+import { scoreNextLetter } from "../ngrams/ngrams.js";
+import { LETTER_TO_DIGIT, PHONE_MAPPING } from "./phone-mapping.js";
 
 export interface PhoneResult {
   /** The candidate text string. */
@@ -22,9 +22,9 @@ export function phoneToLetters(digit: string): readonly string[] {
  */
 export function lettersToPhone(text: string): string {
   return text
-    .split('')
-    .map(ch => LETTER_TO_DIGIT[ch.toLowerCase()] ?? ch)
-    .join('');
+    .split("")
+    .map((ch) => LETTER_TO_DIGIT[ch.toLowerCase()] ?? ch)
+    .join("");
 }
 
 /**
@@ -41,16 +41,16 @@ export function phoneToText(digits: string, maxResults = 20): PhoneResult[] {
   const clampedMax = Math.max(1, Math.min(Math.trunc(maxResults) || 1, 1000));
   const beamWidth = Math.max(100, clampedMax);
   // Filter to valid digits with letter mappings
-  const validDigits = digits.split('').filter(d => PHONE_MAPPING[d]);
+  const validDigits = digits.split("").filter((d) => PHONE_MAPPING[d]);
 
   if (validDigits.length === 0) {
     return [];
   }
 
   // Start with letters from the first digit, scored by unigram frequency
-  let candidates: PhoneResult[] = phoneToLetters(validDigits[0]).map(ch => ({
+  let candidates: PhoneResult[] = phoneToLetters(validDigits[0]).map((ch) => ({
     text: ch,
-    score: scoreNextLetter('', ch),
+    score: scoreNextLetter("", ch),
   }));
 
   // Expand one digit at a time with beam search
@@ -62,7 +62,7 @@ export function phoneToText(digits: string, maxResults = 20): PhoneResult[] {
       for (const letter of letters) {
         const text = candidate.text + letter;
         const score = candidate.score + scoreNextLetter(candidate.text, letter);
-        next.push({text, score});
+        next.push({ text, score });
       }
     }
 

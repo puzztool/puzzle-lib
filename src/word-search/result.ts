@@ -1,4 +1,4 @@
-import {WordSearchPoint} from './point.js';
+import { WordSearchPoint } from "./point.js";
 
 export class WordSearchResult {
   word: string;

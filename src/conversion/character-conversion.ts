@@ -1,4 +1,4 @@
-import {CharacterTableEntry} from './character-table-entry.js';
+import { CharacterTableEntry } from "./character-table-entry.js";
 
 function addAsciiRange(
   array: CharacterTableEntry[],
@@ -17,8 +17,8 @@ function addAsciiRange(
  * Returns the ASCII code for a single character (0-127), or -1 if out of range.
  */
 export function toAscii(ch: string): number {
-  if (typeof ch !== 'string' || ch.length !== 1) {
-    throw new Error('A single character is required');
+  if (typeof ch !== "string" || ch.length !== 1) {
+    throw new Error("A single character is required");
   }
 
   const ascii = ch.charCodeAt(0);
@@ -33,18 +33,18 @@ export function toAscii(ch: string): number {
  * Returns the ordinal value of a letter (A=1, Z=26), or -1 if not a letter.
  */
 export function toOrdinal(ch: string): number {
-  if (typeof ch !== 'string' || ch.length !== 1) {
-    throw new Error('A single character is required');
+  if (typeof ch !== "string" || ch.length !== 1) {
+    throw new Error("A single character is required");
   }
 
   const chCode = ch.charCodeAt(0);
 
-  let ordinalCode = chCode - 'a'.charCodeAt(0);
+  let ordinalCode = chCode - "a".charCodeAt(0);
   if (ordinalCode >= 0 && ordinalCode < 26) {
     return ordinalCode + 1;
   }
 
-  ordinalCode = chCode - 'A'.charCodeAt(0);
+  ordinalCode = chCode - "A".charCodeAt(0);
   if (ordinalCode >= 0 && ordinalCode < 26) {
     return ordinalCode + 1;
   }

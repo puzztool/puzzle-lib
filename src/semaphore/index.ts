@@ -9,6 +9,6 @@ export {
   lookupSemaphoreEncoding,
   removeSemaphoreDirection,
   semaphoreDirectionToDegrees,
-} from './semaphore.js';
-export {SemaphoreDirection} from './direction.js';
-export {SemaphoreEncoding} from './encoding.js';
+} from "./semaphore.js";
+export { SemaphoreDirection } from "./direction.js";
+export { SemaphoreEncoding } from "./encoding.js";

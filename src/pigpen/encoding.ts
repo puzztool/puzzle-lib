@@ -1,4 +1,4 @@
-import {PigpenSegment} from './segment.js';
+import { PigpenSegment } from "./segment.js";
 
 export enum PigpenEncoding {
   None = 0,

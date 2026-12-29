@@ -7,6 +7,6 @@ export {
   isIntercardinal,
   lookupPigpenEncoding,
   togglePigpenSegment,
-} from './pigpen.js';
-export {PigpenEncoding} from './encoding.js';
-export {PigpenSegment} from './segment.js';
+} from "./pigpen.js";
+export { PigpenEncoding } from "./encoding.js";
+export { PigpenSegment } from "./segment.js";

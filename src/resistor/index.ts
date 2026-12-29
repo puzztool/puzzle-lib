@@ -6,5 +6,5 @@ export {
   INVALID_RESISTOR,
   RESISTOR_COLOR_TABLE,
   ResistorColors,
-} from './resistor.js';
-export type {ResistorColor} from './resistor.js';
+} from "./resistor.js";
+export type { ResistorColor } from "./resistor.js";

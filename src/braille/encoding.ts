@@ -1,4 +1,4 @@
-import {BrailleDot} from './dot.js';
+import { BrailleDot } from "./dot.js";
 
 export enum BrailleEncoding {
   None,

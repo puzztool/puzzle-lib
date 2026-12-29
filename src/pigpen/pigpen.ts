@@ -1,8 +1,8 @@
-import {EncodingCategory} from '../common/encoding-category.js';
-import {EncodingEntry} from '../common/encoding-entry.js';
-import {EncodingLookupResult} from '../common/encoding-lookup-result.js';
-import {PigpenEncoding} from './encoding.js';
-import {PigpenSegment} from './segment.js';
+import { EncodingCategory } from "../common/encoding-category.js";
+import { EncodingEntry } from "../common/encoding-entry.js";
+import { EncodingLookupResult } from "../common/encoding-lookup-result.js";
+import { PigpenEncoding } from "./encoding.js";
+import { PigpenSegment } from "./segment.js";
 
 // Build the lookup table once
 const PIGPEN_ENTRIES: Array<EncodingEntry<PigpenEncoding>> = [];
@@ -16,32 +16,32 @@ function addEntry(
 }
 
 // Letters
-addEntry(PigpenEncoding.LetterA, EncodingCategory.Letter, 'A');
-addEntry(PigpenEncoding.LetterB, EncodingCategory.Letter, 'B');
-addEntry(PigpenEncoding.LetterC, EncodingCategory.Letter, 'C');
-addEntry(PigpenEncoding.LetterD, EncodingCategory.Letter, 'D');
-addEntry(PigpenEncoding.LetterE, EncodingCategory.Letter, 'E');
-addEntry(PigpenEncoding.LetterF, EncodingCategory.Letter, 'F');
-addEntry(PigpenEncoding.LetterG, EncodingCategory.Letter, 'G');
-addEntry(PigpenEncoding.LetterH, EncodingCategory.Letter, 'H');
-addEntry(PigpenEncoding.LetterI, EncodingCategory.Letter, 'I');
-addEntry(PigpenEncoding.LetterJ, EncodingCategory.Letter, 'J');
-addEntry(PigpenEncoding.LetterK, EncodingCategory.Letter, 'K');
-addEntry(PigpenEncoding.LetterL, EncodingCategory.Letter, 'L');
-addEntry(PigpenEncoding.LetterM, EncodingCategory.Letter, 'M');
-addEntry(PigpenEncoding.LetterN, EncodingCategory.Letter, 'N');
-addEntry(PigpenEncoding.LetterO, EncodingCategory.Letter, 'O');
-addEntry(PigpenEncoding.LetterP, EncodingCategory.Letter, 'P');
-addEntry(PigpenEncoding.LetterQ, EncodingCategory.Letter, 'Q');
-addEntry(PigpenEncoding.LetterR, EncodingCategory.Letter, 'R');
-addEntry(PigpenEncoding.LetterS, EncodingCategory.Letter, 'S');
-addEntry(PigpenEncoding.LetterT, EncodingCategory.Letter, 'T');
-addEntry(PigpenEncoding.LetterU, EncodingCategory.Letter, 'U');
-addEntry(PigpenEncoding.LetterV, EncodingCategory.Letter, 'V');
-addEntry(PigpenEncoding.LetterW, EncodingCategory.Letter, 'W');
-addEntry(PigpenEncoding.LetterX, EncodingCategory.Letter, 'X');
-addEntry(PigpenEncoding.LetterY, EncodingCategory.Letter, 'Y');
-addEntry(PigpenEncoding.LetterZ, EncodingCategory.Letter, 'Z');
+addEntry(PigpenEncoding.LetterA, EncodingCategory.Letter, "A");
+addEntry(PigpenEncoding.LetterB, EncodingCategory.Letter, "B");
+addEntry(PigpenEncoding.LetterC, EncodingCategory.Letter, "C");
+addEntry(PigpenEncoding.LetterD, EncodingCategory.Letter, "D");
+addEntry(PigpenEncoding.LetterE, EncodingCategory.Letter, "E");
+addEntry(PigpenEncoding.LetterF, EncodingCategory.Letter, "F");
+addEntry(PigpenEncoding.LetterG, EncodingCategory.Letter, "G");
+addEntry(PigpenEncoding.LetterH, EncodingCategory.Letter, "H");
+addEntry(PigpenEncoding.LetterI, EncodingCategory.Letter, "I");
+addEntry(PigpenEncoding.LetterJ, EncodingCategory.Letter, "J");
+addEntry(PigpenEncoding.LetterK, EncodingCategory.Letter, "K");
+addEntry(PigpenEncoding.LetterL, EncodingCategory.Letter, "L");
+addEntry(PigpenEncoding.LetterM, EncodingCategory.Letter, "M");
+addEntry(PigpenEncoding.LetterN, EncodingCategory.Letter, "N");
+addEntry(PigpenEncoding.LetterO, EncodingCategory.Letter, "O");
+addEntry(PigpenEncoding.LetterP, EncodingCategory.Letter, "P");
+addEntry(PigpenEncoding.LetterQ, EncodingCategory.Letter, "Q");
+addEntry(PigpenEncoding.LetterR, EncodingCategory.Letter, "R");
+addEntry(PigpenEncoding.LetterS, EncodingCategory.Letter, "S");
+addEntry(PigpenEncoding.LetterT, EncodingCategory.Letter, "T");
+addEntry(PigpenEncoding.LetterU, EncodingCategory.Letter, "U");
+addEntry(PigpenEncoding.LetterV, EncodingCategory.Letter, "V");
+addEntry(PigpenEncoding.LetterW, EncodingCategory.Letter, "W");
+addEntry(PigpenEncoding.LetterX, EncodingCategory.Letter, "X");
+addEntry(PigpenEncoding.LetterY, EncodingCategory.Letter, "Y");
+addEntry(PigpenEncoding.LetterZ, EncodingCategory.Letter, "Z");
 
 /** Mask covering all cardinal segments (grid shapes). */
 const CARDINAL_MASK =
@@ -154,9 +154,9 @@ export function canTogglePigpenSegment(
 export function encodePigpenStream(text: string): PigpenEncoding[] {
   return text
     .toUpperCase()
-    .split('')
-    .map(ch => {
-      const entry = PIGPEN_ENTRIES.find(e => e.display === ch);
+    .split("")
+    .map((ch) => {
+      const entry = PIGPEN_ENTRIES.find((e) => e.display === ch);
       return entry ? entry.encoding : PigpenEncoding.None;
     });
 }
@@ -165,11 +165,11 @@ export function encodePigpenStream(text: string): PigpenEncoding[] {
  * Decodes an array of pigpen encodings to a string.
  */
 export function decodePigpenStream(encodings: PigpenEncoding[]): string {
-  let result = '';
+  let result = "";
 
   for (const ch of encodings) {
     if (ch === PigpenEncoding.None) {
-      result += ' ';
+      result += " ";
     } else {
       const lookup = lookupPigpenEncoding(ch, EncodingCategory.Letter);
       if (lookup.exact.length > 0) {

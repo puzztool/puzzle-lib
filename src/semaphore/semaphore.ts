@@ -1,8 +1,8 @@
-import {EncodingCategory} from '../common/encoding-category.js';
-import {EncodingEntry} from '../common/encoding-entry.js';
-import {EncodingLookupResult} from '../common/encoding-lookup-result.js';
-import {SemaphoreDirection} from './direction.js';
-import {SemaphoreEncoding} from './encoding.js';
+import { EncodingCategory } from "../common/encoding-category.js";
+import { EncodingEntry } from "../common/encoding-entry.js";
+import { EncodingLookupResult } from "../common/encoding-lookup-result.js";
+import { SemaphoreDirection } from "./direction.js";
+import { SemaphoreEncoding } from "./encoding.js";
 
 // Build the lookup table once
 const SEMAPHORE_ENTRIES: Array<EncodingEntry<SemaphoreEncoding>> = [];
@@ -16,47 +16,47 @@ function addEntry(
 }
 
 // Letters
-addEntry(SemaphoreEncoding.LetterA, EncodingCategory.Letter, 'A');
-addEntry(SemaphoreEncoding.LetterB, EncodingCategory.Letter, 'B');
-addEntry(SemaphoreEncoding.LetterC, EncodingCategory.Letter, 'C');
-addEntry(SemaphoreEncoding.LetterD, EncodingCategory.Letter, 'D');
-addEntry(SemaphoreEncoding.LetterE, EncodingCategory.Letter, 'E');
-addEntry(SemaphoreEncoding.LetterF, EncodingCategory.Letter, 'F');
-addEntry(SemaphoreEncoding.LetterG, EncodingCategory.Letter, 'G');
-addEntry(SemaphoreEncoding.LetterH, EncodingCategory.Letter, 'H');
-addEntry(SemaphoreEncoding.LetterI, EncodingCategory.Letter, 'I');
-addEntry(SemaphoreEncoding.LetterJ, EncodingCategory.Letter, 'J');
-addEntry(SemaphoreEncoding.LetterK, EncodingCategory.Letter, 'K');
-addEntry(SemaphoreEncoding.LetterL, EncodingCategory.Letter, 'L');
-addEntry(SemaphoreEncoding.LetterM, EncodingCategory.Letter, 'M');
-addEntry(SemaphoreEncoding.LetterN, EncodingCategory.Letter, 'N');
-addEntry(SemaphoreEncoding.LetterO, EncodingCategory.Letter, 'O');
-addEntry(SemaphoreEncoding.LetterP, EncodingCategory.Letter, 'P');
-addEntry(SemaphoreEncoding.LetterQ, EncodingCategory.Letter, 'Q');
-addEntry(SemaphoreEncoding.LetterR, EncodingCategory.Letter, 'R');
-addEntry(SemaphoreEncoding.LetterS, EncodingCategory.Letter, 'S');
-addEntry(SemaphoreEncoding.LetterT, EncodingCategory.Letter, 'T');
-addEntry(SemaphoreEncoding.LetterU, EncodingCategory.Letter, 'U');
-addEntry(SemaphoreEncoding.LetterV, EncodingCategory.Letter, 'V');
-addEntry(SemaphoreEncoding.LetterW, EncodingCategory.Letter, 'W');
-addEntry(SemaphoreEncoding.LetterX, EncodingCategory.Letter, 'X');
-addEntry(SemaphoreEncoding.LetterY, EncodingCategory.Letter, 'Y');
-addEntry(SemaphoreEncoding.LetterZ, EncodingCategory.Letter, 'Z');
+addEntry(SemaphoreEncoding.LetterA, EncodingCategory.Letter, "A");
+addEntry(SemaphoreEncoding.LetterB, EncodingCategory.Letter, "B");
+addEntry(SemaphoreEncoding.LetterC, EncodingCategory.Letter, "C");
+addEntry(SemaphoreEncoding.LetterD, EncodingCategory.Letter, "D");
+addEntry(SemaphoreEncoding.LetterE, EncodingCategory.Letter, "E");
+addEntry(SemaphoreEncoding.LetterF, EncodingCategory.Letter, "F");
+addEntry(SemaphoreEncoding.LetterG, EncodingCategory.Letter, "G");
+addEntry(SemaphoreEncoding.LetterH, EncodingCategory.Letter, "H");
+addEntry(SemaphoreEncoding.LetterI, EncodingCategory.Letter, "I");
+addEntry(SemaphoreEncoding.LetterJ, EncodingCategory.Letter, "J");
+addEntry(SemaphoreEncoding.LetterK, EncodingCategory.Letter, "K");
+addEntry(SemaphoreEncoding.LetterL, EncodingCategory.Letter, "L");
+addEntry(SemaphoreEncoding.LetterM, EncodingCategory.Letter, "M");
+addEntry(SemaphoreEncoding.LetterN, EncodingCategory.Letter, "N");
+addEntry(SemaphoreEncoding.LetterO, EncodingCategory.Letter, "O");
+addEntry(SemaphoreEncoding.LetterP, EncodingCategory.Letter, "P");
+addEntry(SemaphoreEncoding.LetterQ, EncodingCategory.Letter, "Q");
+addEntry(SemaphoreEncoding.LetterR, EncodingCategory.Letter, "R");
+addEntry(SemaphoreEncoding.LetterS, EncodingCategory.Letter, "S");
+addEntry(SemaphoreEncoding.LetterT, EncodingCategory.Letter, "T");
+addEntry(SemaphoreEncoding.LetterU, EncodingCategory.Letter, "U");
+addEntry(SemaphoreEncoding.LetterV, EncodingCategory.Letter, "V");
+addEntry(SemaphoreEncoding.LetterW, EncodingCategory.Letter, "W");
+addEntry(SemaphoreEncoding.LetterX, EncodingCategory.Letter, "X");
+addEntry(SemaphoreEncoding.LetterY, EncodingCategory.Letter, "Y");
+addEntry(SemaphoreEncoding.LetterZ, EncodingCategory.Letter, "Z");
 
 // Numbers
-addEntry(SemaphoreEncoding.Number1, EncodingCategory.Number, '1');
-addEntry(SemaphoreEncoding.Number2, EncodingCategory.Number, '2');
-addEntry(SemaphoreEncoding.Number3, EncodingCategory.Number, '3');
-addEntry(SemaphoreEncoding.Number4, EncodingCategory.Number, '4');
-addEntry(SemaphoreEncoding.Number5, EncodingCategory.Number, '5');
-addEntry(SemaphoreEncoding.Number6, EncodingCategory.Number, '6');
-addEntry(SemaphoreEncoding.Number7, EncodingCategory.Number, '7');
-addEntry(SemaphoreEncoding.Number8, EncodingCategory.Number, '8');
-addEntry(SemaphoreEncoding.Number9, EncodingCategory.Number, '9');
-addEntry(SemaphoreEncoding.Number0, EncodingCategory.Number, '0');
+addEntry(SemaphoreEncoding.Number1, EncodingCategory.Number, "1");
+addEntry(SemaphoreEncoding.Number2, EncodingCategory.Number, "2");
+addEntry(SemaphoreEncoding.Number3, EncodingCategory.Number, "3");
+addEntry(SemaphoreEncoding.Number4, EncodingCategory.Number, "4");
+addEntry(SemaphoreEncoding.Number5, EncodingCategory.Number, "5");
+addEntry(SemaphoreEncoding.Number6, EncodingCategory.Number, "6");
+addEntry(SemaphoreEncoding.Number7, EncodingCategory.Number, "7");
+addEntry(SemaphoreEncoding.Number8, EncodingCategory.Number, "8");
+addEntry(SemaphoreEncoding.Number9, EncodingCategory.Number, "9");
+addEntry(SemaphoreEncoding.Number0, EncodingCategory.Number, "0");
 
 // Formatting
-addEntry(SemaphoreEncoding.FormattingNumber, EncodingCategory.Formatting, '#');
+addEntry(SemaphoreEncoding.FormattingNumber, EncodingCategory.Formatting, "#");
 
 /**
  * Looks up a semaphore encoding in the data table.
@@ -156,7 +156,7 @@ export function degreesToSemaphoreDirection(
   }
 
   if (degrees % 45 !== 0 || degrees < 0) {
-    throw new Error('Invalid degrees');
+    throw new Error("Invalid degrees");
   }
 
   const position = degrees / 45;
@@ -229,9 +229,9 @@ export function getEncodingDegrees(
 export function encodeSemaphoreStream(text: string): SemaphoreEncoding[] {
   return text
     .toUpperCase()
-    .split('')
-    .map(ch => {
-      const entry = SEMAPHORE_ENTRIES.find(e => e.display === ch);
+    .split("")
+    .map((ch) => {
+      const entry = SEMAPHORE_ENTRIES.find((e) => e.display === ch);
       return entry ? entry.encoding : SemaphoreEncoding.None;
     });
 }
@@ -240,16 +240,16 @@ export function encodeSemaphoreStream(text: string): SemaphoreEncoding[] {
  * Decodes an array of semaphore encodings to a string, handling number mode.
  */
 export function decodeSemaphoreStream(encodings: SemaphoreEncoding[]): string {
-  let result = '';
+  let result = "";
   let numberMode = false;
 
   for (const ch of encodings) {
     if (ch === SemaphoreEncoding.None) {
       numberMode = false;
-      result += ' ';
+      result += " ";
     } else if (ch === SemaphoreEncoding.FormattingNumber) {
       numberMode = true;
-      result += '#';
+      result += "#";
     } else {
       const category =
         EncodingCategory.Punctuation |

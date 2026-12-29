@@ -1,4 +1,4 @@
-import {describe, it, expect} from 'vitest';
+import { describe, it, expect } from "vitest";
 import {
   canTogglePigpenSegment,
   decodePigpenStream,
@@ -10,11 +10,11 @@ import {
   PigpenEncoding,
   PigpenSegment,
   togglePigpenSegment,
-} from '../src/pigpen/index.js';
+} from "../src/pigpen/index.js";
 
-describe('Pigpen', () => {
-  describe('PigpenEncoding', () => {
-    it('grid letters use cardinal segments', () => {
+describe("Pigpen", () => {
+  describe("PigpenEncoding", () => {
+    it("grid letters use cardinal segments", () => {
       expect(PigpenEncoding.LetterA).toBe(
         PigpenSegment.East | PigpenSegment.South,
       );
@@ -29,7 +29,7 @@ describe('Pigpen', () => {
       );
     });
 
-    it('dotted grid letters include Dot flag', () => {
+    it("dotted grid letters include Dot flag", () => {
       expect(PigpenEncoding.LetterJ).toBe(
         PigpenEncoding.LetterA | PigpenSegment.Dot,
       );
@@ -41,7 +41,7 @@ describe('Pigpen', () => {
       );
     });
 
-    it('X letters use intercardinal segments', () => {
+    it("X letters use intercardinal segments", () => {
       expect(PigpenEncoding.LetterS).toBe(
         PigpenSegment.NorthWest | PigpenSegment.NorthEast,
       );
@@ -50,7 +50,7 @@ describe('Pigpen', () => {
       );
     });
 
-    it('dotted X letters include Dot flag', () => {
+    it("dotted X letters include Dot flag", () => {
       expect(PigpenEncoding.LetterW).toBe(
         PigpenEncoding.LetterS | PigpenSegment.Dot,
       );
@@ -60,13 +60,13 @@ describe('Pigpen', () => {
     });
   });
 
-  describe('lookupPigpenEncoding', () => {
-    it('exact match', () => {
+  describe("lookupPigpenEncoding", () => {
+    it("exact match", () => {
       const result = lookupPigpenEncoding(PigpenEncoding.LetterA);
-      expect(result.exactString).toBe('A');
+      expect(result.exactString).toBe("A");
     });
 
-    it('partial match for incomplete encoding', () => {
+    it("partial match for incomplete encoding", () => {
       // Just the South segment matches A (E,S), B (W,E,S), C (W,S),
       // D (N,E,S), E (N,E,S,W), F (N,W,S), and dotted variants
       const southOnly = togglePigpenSegment(
@@ -76,13 +76,13 @@ describe('Pigpen', () => {
       const result = lookupPigpenEncoding(southOnly);
       expect(result.exact.length).toBe(0);
       expect(result.partial.length).toBeGreaterThan(0);
-      const partialLetters = result.partial.map(e => e.display).sort();
-      expect(partialLetters).toContain('A');
-      expect(partialLetters).toContain('B');
-      expect(partialLetters).toContain('J');
+      const partialLetters = result.partial.map((e) => e.display).sort();
+      expect(partialLetters).toContain("A");
+      expect(partialLetters).toContain("B");
+      expect(partialLetters).toContain("J");
     });
 
-    it('all letters are partial matches for empty encoding', () => {
+    it("all letters are partial matches for empty encoding", () => {
       const result = lookupPigpenEncoding(PigpenEncoding.None);
       expect(result.exact.length).toBe(0);
       // All entries are partial matches of None
@@ -90,8 +90,8 @@ describe('Pigpen', () => {
     });
   });
 
-  describe('togglePigpenSegment', () => {
-    it('toggles a segment on', () => {
+  describe("togglePigpenSegment", () => {
+    it("toggles a segment on", () => {
       const result = togglePigpenSegment(
         PigpenEncoding.None,
         PigpenSegment.East,
@@ -99,7 +99,7 @@ describe('Pigpen', () => {
       expect(result).toBe(PigpenSegment.East);
     });
 
-    it('toggles a segment off', () => {
+    it("toggles a segment off", () => {
       const result = togglePigpenSegment(
         PigpenEncoding.LetterA,
         PigpenSegment.East,
@@ -107,7 +107,7 @@ describe('Pigpen', () => {
       expect(result).toBe(PigpenSegment.South);
     });
 
-    it('toggles dot independently', () => {
+    it("toggles dot independently", () => {
       const result = togglePigpenSegment(
         PigpenEncoding.LetterA,
         PigpenSegment.Dot,
@@ -115,7 +115,7 @@ describe('Pigpen', () => {
       expect(result).toBe(PigpenEncoding.LetterJ);
     });
 
-    it('returns unchanged when adding intercardinal to cardinal', () => {
+    it("returns unchanged when adding intercardinal to cardinal", () => {
       const encoding = togglePigpenSegment(
         PigpenEncoding.None,
         PigpenSegment.North,
@@ -124,7 +124,7 @@ describe('Pigpen', () => {
       expect(result).toBe(encoding);
     });
 
-    it('returns unchanged when adding cardinal to intercardinal', () => {
+    it("returns unchanged when adding cardinal to intercardinal", () => {
       const encoding = togglePigpenSegment(
         PigpenEncoding.None,
         PigpenSegment.NorthEast,
@@ -133,7 +133,7 @@ describe('Pigpen', () => {
       expect(result).toBe(encoding);
     });
 
-    it('allows toggling off an incompatible segment', () => {
+    it("allows toggling off an incompatible segment", () => {
       const result = togglePigpenSegment(
         PigpenEncoding.LetterA,
         PigpenSegment.East,
@@ -141,7 +141,7 @@ describe('Pigpen', () => {
       expect(result).not.toBe(PigpenEncoding.LetterA);
     });
 
-    it('allows dot on cardinal encoding', () => {
+    it("allows dot on cardinal encoding", () => {
       const encoding = togglePigpenSegment(
         PigpenEncoding.None,
         PigpenSegment.North,
@@ -150,7 +150,7 @@ describe('Pigpen', () => {
       expect(result).not.toBe(encoding);
     });
 
-    it('allows dot on intercardinal encoding', () => {
+    it("allows dot on intercardinal encoding", () => {
       const encoding = togglePigpenSegment(
         PigpenEncoding.None,
         PigpenSegment.NorthEast,
@@ -159,7 +159,7 @@ describe('Pigpen', () => {
       expect(result).not.toBe(encoding);
     });
 
-    it('returns unchanged for combined mask with mixed bits', () => {
+    it("returns unchanged for combined mask with mixed bits", () => {
       const mixed = (PigpenSegment.North |
         PigpenSegment.NorthEast) as PigpenSegment;
       const result = togglePigpenSegment(PigpenEncoding.None, mixed);
@@ -167,8 +167,8 @@ describe('Pigpen', () => {
     });
   });
 
-  describe('hasPigpenSegment', () => {
-    it('detects set segment', () => {
+  describe("hasPigpenSegment", () => {
+    it("detects set segment", () => {
       expect(hasPigpenSegment(PigpenEncoding.LetterA, PigpenSegment.East)).toBe(
         true,
       );
@@ -177,7 +177,7 @@ describe('Pigpen', () => {
       ).toBe(true);
     });
 
-    it('detects unset segment', () => {
+    it("detects unset segment", () => {
       expect(
         hasPigpenSegment(PigpenEncoding.LetterA, PigpenSegment.North),
       ).toBe(false);
@@ -187,35 +187,35 @@ describe('Pigpen', () => {
     });
   });
 
-  describe('isCardinal / isIntercardinal', () => {
-    it('grid letters are cardinal', () => {
+  describe("isCardinal / isIntercardinal", () => {
+    it("grid letters are cardinal", () => {
       expect(isCardinal(PigpenEncoding.LetterA)).toBe(true);
       expect(isIntercardinal(PigpenEncoding.LetterA)).toBe(false);
     });
 
-    it('X letters are intercardinal', () => {
+    it("X letters are intercardinal", () => {
       expect(isCardinal(PigpenEncoding.LetterS)).toBe(false);
       expect(isIntercardinal(PigpenEncoding.LetterS)).toBe(true);
     });
 
-    it('dotted grid letters are cardinal', () => {
+    it("dotted grid letters are cardinal", () => {
       expect(isCardinal(PigpenEncoding.LetterJ)).toBe(true);
       expect(isIntercardinal(PigpenEncoding.LetterJ)).toBe(false);
     });
 
-    it('dotted X letters are intercardinal', () => {
+    it("dotted X letters are intercardinal", () => {
       expect(isCardinal(PigpenEncoding.LetterW)).toBe(false);
       expect(isIntercardinal(PigpenEncoding.LetterW)).toBe(true);
     });
 
-    it('None is neither', () => {
+    it("None is neither", () => {
       expect(isCardinal(PigpenEncoding.None)).toBe(false);
       expect(isIntercardinal(PigpenEncoding.None)).toBe(false);
     });
   });
 
-  describe('decodePigpenStream', () => {
-    it('decodes a stream of encodings', () => {
+  describe("decodePigpenStream", () => {
+    it("decodes a stream of encodings", () => {
       expect(
         decodePigpenStream([
           PigpenEncoding.LetterH,
@@ -224,10 +224,10 @@ describe('Pigpen', () => {
           PigpenEncoding.LetterL,
           PigpenEncoding.LetterO,
         ]),
-      ).toBe('HELLO');
+      ).toBe("HELLO");
     });
 
-    it('treats None as space', () => {
+    it("treats None as space", () => {
       expect(
         decodePigpenStream([
           PigpenEncoding.LetterH,
@@ -236,10 +236,10 @@ describe('Pigpen', () => {
           PigpenEncoding.LetterY,
           PigpenEncoding.LetterO,
         ]),
-      ).toBe('HI YO');
+      ).toBe("HI YO");
     });
 
-    it('decodes X-shape letters', () => {
+    it("decodes X-shape letters", () => {
       expect(
         decodePigpenStream([
           PigpenEncoding.LetterS,
@@ -247,10 +247,10 @@ describe('Pigpen', () => {
           PigpenEncoding.LetterU,
           PigpenEncoding.LetterV,
         ]),
-      ).toBe('STUV');
+      ).toBe("STUV");
     });
 
-    it('decodes dotted letters', () => {
+    it("decodes dotted letters", () => {
       expect(
         decodePigpenStream([
           PigpenEncoding.LetterW,
@@ -258,32 +258,32 @@ describe('Pigpen', () => {
           PigpenEncoding.LetterY,
           PigpenEncoding.LetterZ,
         ]),
-      ).toBe('WXYZ');
+      ).toBe("WXYZ");
     });
 
-    it('returns empty for empty stream', () => {
-      expect(decodePigpenStream([])).toBe('');
+    it("returns empty for empty stream", () => {
+      expect(decodePigpenStream([])).toBe("");
     });
   });
 
-  describe('encodePigpenStream', () => {
-    it('basic encoding', () => {
-      expect(encodePigpenStream('ABC')).toEqual([
+  describe("encodePigpenStream", () => {
+    it("basic encoding", () => {
+      expect(encodePigpenStream("ABC")).toEqual([
         PigpenEncoding.LetterA,
         PigpenEncoding.LetterB,
         PigpenEncoding.LetterC,
       ]);
     });
 
-    it('unknown character becomes None', () => {
-      expect(encodePigpenStream('A1B')).toEqual([
+    it("unknown character becomes None", () => {
+      expect(encodePigpenStream("A1B")).toEqual([
         PigpenEncoding.LetterA,
         PigpenEncoding.None,
         PigpenEncoding.LetterB,
       ]);
     });
 
-    it('round-trips with decodePigpenStream', () => {
+    it("round-trips with decodePigpenStream", () => {
       const original = [
         PigpenEncoding.LetterH,
         PigpenEncoding.LetterE,
@@ -297,20 +297,20 @@ describe('Pigpen', () => {
     });
   });
 
-  describe('canTogglePigpenSegment', () => {
-    it('allows cardinal segment on empty encoding', () => {
+  describe("canTogglePigpenSegment", () => {
+    it("allows cardinal segment on empty encoding", () => {
       expect(
         canTogglePigpenSegment(PigpenEncoding.None, PigpenSegment.North),
       ).toBe(true);
     });
 
-    it('allows intercardinal segment on empty encoding', () => {
+    it("allows intercardinal segment on empty encoding", () => {
       expect(
         canTogglePigpenSegment(PigpenEncoding.None, PigpenSegment.NorthEast),
       ).toBe(true);
     });
 
-    it('allows adding cardinal to existing cardinal', () => {
+    it("allows adding cardinal to existing cardinal", () => {
       const encoding = togglePigpenSegment(
         PigpenEncoding.None,
         PigpenSegment.North,
@@ -318,7 +318,7 @@ describe('Pigpen', () => {
       expect(canTogglePigpenSegment(encoding, PigpenSegment.East)).toBe(true);
     });
 
-    it('blocks intercardinal when cardinal is set', () => {
+    it("blocks intercardinal when cardinal is set", () => {
       const encoding = togglePigpenSegment(
         PigpenEncoding.None,
         PigpenSegment.North,
@@ -328,7 +328,7 @@ describe('Pigpen', () => {
       );
     });
 
-    it('blocks cardinal when intercardinal is set', () => {
+    it("blocks cardinal when intercardinal is set", () => {
       const encoding = togglePigpenSegment(
         PigpenEncoding.None,
         PigpenSegment.NorthEast,
@@ -336,13 +336,13 @@ describe('Pigpen', () => {
       expect(canTogglePigpenSegment(encoding, PigpenSegment.North)).toBe(false);
     });
 
-    it('always allows toggling off', () => {
+    it("always allows toggling off", () => {
       expect(
         canTogglePigpenSegment(PigpenEncoding.LetterA, PigpenSegment.East),
       ).toBe(true);
     });
 
-    it('always allows dot', () => {
+    it("always allows dot", () => {
       const cardinal = togglePigpenSegment(
         PigpenEncoding.None,
         PigpenSegment.North,
@@ -357,7 +357,7 @@ describe('Pigpen', () => {
       );
     });
 
-    it('rejects combined mask with both cardinal and intercardinal bits', () => {
+    it("rejects combined mask with both cardinal and intercardinal bits", () => {
       const mixed = (PigpenSegment.North |
         PigpenSegment.NorthEast) as PigpenSegment;
       expect(canTogglePigpenSegment(PigpenEncoding.None, mixed)).toBe(false);

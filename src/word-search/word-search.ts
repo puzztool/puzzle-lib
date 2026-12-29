@@ -1,8 +1,8 @@
-import trie from 'trie-prefix-tree';
+import trie from "trie-prefix-tree";
 
-import {WordSearchPoint} from './point.js';
-import {WordSearchResult} from './result.js';
-import {WordSearchDirection} from './direction.js';
+import { WordSearchPoint } from "./point.js";
+import { WordSearchResult } from "./result.js";
+import { WordSearchDirection } from "./direction.js";
 
 export interface WordSearchOptions {
   grid: string[][];
@@ -17,20 +17,22 @@ function collapseSpaceColumns(matrix: string[][]): string[][] {
     return matrix;
   }
 
-  const maxCols = Math.max(...matrix.map(row => row.length));
+  const maxCols = Math.max(...matrix.map((row) => row.length));
   const keepColumn: boolean[] = [];
   for (let col = 0; col < maxCols; col++) {
-    keepColumn.push(matrix.some(row => col < row.length && row[col] !== ' '));
+    keepColumn.push(matrix.some((row) => col < row.length && row[col] !== " "));
   }
 
-  return matrix.map(row => row.filter((_, col) => keepColumn[col]));
+  return matrix.map((row) => row.filter((_, col) => keepColumn[col]));
 }
 
 export function parseWordSearchGrid(input: string): string[][] {
-  const lines = input.split(/\r?\n/).filter(line => line.trimEnd().length > 0);
+  const lines = input
+    .split(/\r?\n/)
+    .filter((line) => line.trimEnd().length > 0);
   const grid: string[][] = [];
   for (const line of lines) {
-    grid.push(line.split(''));
+    grid.push(line.split(""));
   }
   return collapseSpaceColumns(grid);
 }
@@ -46,14 +48,14 @@ export function findWords(options: WordSearchOptions): WordSearchResult[] {
   // Build trie from words
   const targets = trie([]);
   for (const full of words) {
-    if (full === null || typeof full === 'undefined') {
-      throw new Error('Invalid input in findWords()');
+    if (full === null || typeof full === "undefined") {
+      throw new Error("Invalid input in findWords()");
     }
     const word = full.trim();
-    if (word !== '') {
+    if (word !== "") {
       targets.addWord(word);
     } else {
-      throw new Error('Cannot find an empty string in the wordsearch');
+      throw new Error("Cannot find an empty string in the wordsearch");
     }
   }
 
@@ -66,7 +68,7 @@ export function findWords(options: WordSearchOptions): WordSearchResult[] {
   for (let yIdx = 0; yIdx < numRows; yIdx++) {
     const lineLength = matrix[yIdx].length;
     for (let xIdx = 0; xIdx < lineLength; xIdx++) {
-      const p: WordSearchPoint = {x: xIdx, y: yIdx};
+      const p: WordSearchPoint = { x: xIdx, y: yIdx };
       const pointResults = search(
         p,
         matrix,
@@ -152,7 +154,7 @@ function dfsCheck(
   visited.add(start);
   history.push(start);
 
-  let currentString = '';
+  let currentString = "";
 
   for (let i = 0; i < history.length; i++) {
     const pt = history[i];
@@ -199,7 +201,7 @@ function lineCheck(
   const results: WordSearchResult[] = [];
 
   let currentPoint = start;
-  let currentString = '';
+  let currentString = "";
   const pointHistory: WordSearchPoint[] = [];
   while (isInBounds(currentPoint, matrix)) {
     currentString = currentString + matrix[currentPoint.y][currentPoint.x];
@@ -210,7 +212,7 @@ function lineCheck(
       break;
     }
 
-    const p: WordSearchPoint = {x: currentPoint.x, y: currentPoint.y};
+    const p: WordSearchPoint = { x: currentPoint.x, y: currentPoint.y };
     pointHistory.push(p);
 
     if (wordsWithPrefix.indexOf(currentString) !== -1) {

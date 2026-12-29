@@ -12,7 +12,7 @@ import {
   toggleBrailleDot,
   BrailleDot,
   BrailleEncoding,
-} from 'puzzle-lib/braille';
+} from "puzzle-lib/braille";
 ```
 
 | Export                            | Type     | Description                                    |
@@ -38,7 +38,7 @@ import {
   rotateLetter,
   vigenereDecrypt,
   vigenereEncrypt,
-} from 'puzzle-lib/cipher';
+} from "puzzle-lib/cipher";
 ```
 
 | Export                        | Type     | Description                              |
@@ -63,7 +63,7 @@ import {
   EncodingEntry,
   EncodingLookupResult,
   InlineSvg,
-} from 'puzzle-lib/common';
+} from "puzzle-lib/common";
 ```
 
 | Export                 | Type  | Description                                                       |
@@ -94,7 +94,7 @@ import {
   sigFigCeil,
   sigFigFloor,
   sigFigRound,
-} from 'puzzle-lib/conversion';
+} from "puzzle-lib/conversion";
 ```
 
 | Export                             | Type     | Description                                                         |
@@ -131,7 +131,7 @@ import {
   parseMorseString,
   reverseMorse,
   MorseEncoding,
-} from 'puzzle-lib/morse';
+} from "puzzle-lib/morse";
 ```
 
 | Export                            | Type     | Description                                     |
@@ -158,7 +158,7 @@ import {
   lookupNatoPhonetic,
   NATO_ALPHABET,
   NatoCharacter,
-} from 'puzzle-lib/nato';
+} from "puzzle-lib/nato";
 ```
 
 | Export                     | Type     | Description                                 |
@@ -172,7 +172,7 @@ import {
 International naval signal flag lookup.
 
 ```ts
-import {getNavalFlag, NAVAL_FLAGS} from 'puzzle-lib/naval-flags';
+import { getNavalFlag, NAVAL_FLAGS } from "puzzle-lib/naval-flags";
 ```
 
 | Export               | Type     | Description                         |
@@ -187,16 +187,16 @@ Web Trillion Word Corpus (via Peter Norvig's analysis). Uses unigram,
 bigram, and trigram frequency tables internally.
 
 ```ts
-import {scoreText, scoreNextLetter} from 'puzzle-lib/ngrams';
+import { scoreText, scoreNextLetter } from "puzzle-lib/ngrams";
 
 // Score how "English-like" a string is (higher = more English-like)
-scoreText('hello'); // higher score (more English-like)
-scoreText('xqzjk'); // lower score (less English-like)
+scoreText("hello"); // higher score (more English-like)
+scoreText("xqzjk"); // lower score (less English-like)
 
 // Score a letter given preceding context
-scoreNextLetter('th', 'e'); // trigram score for "the"
-scoreNextLetter('t', 'h'); // bigram score for "th"
-scoreNextLetter('', 'e'); // unigram score for "e"
+scoreNextLetter("th", "e"); // trigram score for "the"
+scoreNextLetter("t", "h"); // bigram score for "th"
+scoreNextLetter("", "e"); // unigram score for "e"
 ```
 
 | Export                             | Type     | Description                                                                                  |
@@ -209,18 +209,18 @@ scoreNextLetter('', 'e'); // unigram score for "e"
 Phone keypad (T9) to text conversion using beam search with n-gram scoring.
 
 ```ts
-import {phoneToText, phoneToLetters, lettersToPhone} from 'puzzle-lib/phone';
+import { phoneToText, phoneToLetters, lettersToPhone } from "puzzle-lib/phone";
 
 // Convert phone digits to ranked text candidates
-const results = phoneToText('4355');
+const results = phoneToText("4355");
 results[0].text; // 'hell' (top candidate)
 results[0].score; // n-gram score
 
 // Get possible letters for a digit
-phoneToLetters('2'); // ['a', 'b', 'c']
+phoneToLetters("2"); // ['a', 'b', 'c']
 
 // Convert text back to phone digits
-lettersToPhone('hello'); // '43556'
+lettersToPhone("hello"); // '43556'
 ```
 
 | Export                             | Type     | Description                                                                                                        |
@@ -250,7 +250,7 @@ import {
   PigpenEncoding,
   PigpenSegment,
   togglePigpenSegment,
-} from 'puzzle-lib/pigpen';
+} from "puzzle-lib/pigpen";
 
 // Look up a letter by its encoding
 lookupPigpenEncoding(PigpenEncoding.LetterA).exactString; // 'A'
@@ -289,7 +289,7 @@ import {
   getResistorDisplayValue,
   getResistorValue,
   ResistorColors,
-} from 'puzzle-lib/resistor';
+} from "puzzle-lib/resistor";
 
 // Calculate resistance from color bands using named constants
 const value = getResistorValue([
@@ -300,16 +300,16 @@ const value = getResistorValue([
 getResistorDisplayValue(value); // '47k'
 ```
 
-| Export                           | Type     | Description                                          |
-| -------------------------------- | -------- | ---------------------------------------------------- |
-| `getResistorValue(colors)`       | Function | Calculate resistance from color bands                |
-| `getResistorDisplayValue(value)` | Function | Format a resistance value for display (e.g., "4.7k") |
-| `hasResistorValue(color)`        | Function | Check if a color has a resistance value              |
-| `hasResistorTolerance(color)`    | Function | Check if a color has a tolerance value               |
-| `INVALID_RESISTOR`               | Constant | Sentinel value for invalid resistor                  |
-| `RESISTOR_COLOR_TABLE`           | Constant | Full color code reference table                      |
+| Export                           | Type     | Description                                           |
+| -------------------------------- | -------- | ----------------------------------------------------- |
+| `getResistorValue(colors)`       | Function | Calculate resistance from color bands                 |
+| `getResistorDisplayValue(value)` | Function | Format a resistance value for display (e.g., "4.7k")  |
+| `hasResistorValue(color)`        | Function | Check if a color has a resistance value               |
+| `hasResistorTolerance(color)`    | Function | Check if a color has a tolerance value                |
+| `INVALID_RESISTOR`               | Constant | Sentinel value for invalid resistor                   |
+| `RESISTOR_COLOR_TABLE`           | Constant | Full color code reference table                       |
 | `ResistorColors`                 | Constant | Named color constants (e.g., `ResistorColors.Yellow`) |
-| `ResistorColor`                  | Type     | A resistor color band entry                          |
+| `ResistorColor`                  | Type     | A resistor color band entry                           |
 
 ## `puzzle-lib/semaphore`
 
@@ -331,7 +331,7 @@ import {
   semaphoreDirectionToDegrees,
   SemaphoreDirection,
   SemaphoreEncoding,
-} from 'puzzle-lib/semaphore';
+} from "puzzle-lib/semaphore";
 
 // Build an encoding from directions (A = flags at SouthWest + South)
 const encoding = directionsToEncoding([
@@ -371,8 +371,11 @@ import {
   parseWordSearchGrid,
   WordSearchResult,
   WordSearchDirection,
-} from 'puzzle-lib/word-search';
-import type {WordSearchPoint, WordSearchOptions} from 'puzzle-lib/word-search';
+} from "puzzle-lib/word-search";
+import type {
+  WordSearchPoint,
+  WordSearchOptions,
+} from "puzzle-lib/word-search";
 ```
 
 | Export                      | Type      | Description                                                       |

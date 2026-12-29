@@ -1,1 +1,1 @@
-export {getNavalFlag, NAVAL_FLAGS} from './naval-flags.js';
+export { getNavalFlag, NAVAL_FLAGS } from "./naval-flags.js";
