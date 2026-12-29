@@ -42,6 +42,15 @@ vigenereEncrypt("hello", "key"); // 'rijvs'
 ```
 
 ```ts
+import { xorDecrypt, xorEncrypt, xorPrettyFormat } from "puzzle-lib/cipher";
+
+// XOR encrypt, display unprintable bytes as '?', then decrypt again
+const cipherText = xorEncrypt("hello", "key");
+xorPrettyFormat(cipherText); // '?????'
+xorDecrypt(cipherText, "key"); // 'hello'
+```
+
+```ts
 import { decodeMorse } from "puzzle-lib/morse";
 
 // Decode morse code
@@ -78,7 +87,7 @@ const result = solveProvable(decoded, decoded.givens);
 | Module      | Import path              | Description                                               |
 | ----------- | ------------------------ | --------------------------------------------------------- |
 | Braille     | `puzzle-lib/braille`     | Braille encoding/decoding                                 |
-| Cipher      | `puzzle-lib/cipher`      | Caesar, Vigenère, and Autokey ciphers                     |
+| Cipher      | `puzzle-lib/cipher`      | Caesar, Vigenère, Autokey, and XOR ciphers                |
 | Common      | `puzzle-lib/common`      | Shared types (`EncodingCategory`, `CharacterImage`, etc.) |
 | Conversion  | `puzzle-lib/conversion`  | Character encoding conversion and ASCII/ordinal tables    |
 | Morse       | `puzzle-lib/morse`       | Morse code encoding/decoding                              |

@@ -26,7 +26,7 @@ import {
 
 ## `puzzle-lib/cipher`
 
-Caesar, Vigenère, and Autokey cipher operations.
+Caesar, Vigenère, Autokey, and XOR cipher operations.
 
 ```ts
 import {
@@ -38,6 +38,9 @@ import {
   rotateLetter,
   vigenereDecrypt,
   vigenereEncrypt,
+  xorDecrypt,
+  xorEncrypt,
+  xorPrettyFormat,
 } from "puzzle-lib/cipher";
 ```
 
@@ -51,6 +54,9 @@ import {
 | `autokeyEncrypt(text, key)`   | Function | Encrypt text using the Autokey cipher    |
 | `autokeyDecrypt(text, key)`   | Function | Decrypt text using the Autokey cipher    |
 | `isAlpha(char)`               | Function | Check if a character is alphabetic       |
+| `xorEncrypt(text, key)`       | Function | Encrypt text using the XOR cipher        |
+| `xorDecrypt(text, key)`       | Function | Decrypt text produced by `xorEncrypt`    |
+| `xorPrettyFormat(text, rep?)` | Function | Replace unprintable bytes for display    |
 
 ## `puzzle-lib/common`
 
