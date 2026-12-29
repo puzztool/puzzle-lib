@@ -1,1 +1,1 @@
-export {scoreNextLetter, scoreText} from './ngrams.js';
+export { scoreNextLetter, scoreText } from "./ngrams.js";

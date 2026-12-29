@@ -1,9 +1,9 @@
-import {BIGRAM_LOG_PROB, MIN_BIGRAM_LOG_PROB} from './bigrams.js';
-import {TRIGRAM_LOG_PROB, MIN_TRIGRAM_LOG_PROB} from './trigrams.js';
-import {UNIGRAM_LOG_PROB, MIN_UNIGRAM_LOG_PROB} from './unigrams.js';
+import { BIGRAM_LOG_PROB, MIN_BIGRAM_LOG_PROB } from "./bigrams.js";
+import { TRIGRAM_LOG_PROB, MIN_TRIGRAM_LOG_PROB } from "./trigrams.js";
+import { UNIGRAM_LOG_PROB, MIN_UNIGRAM_LOG_PROB } from "./unigrams.js";
 
 function isLetter(c: string): boolean {
-  return c >= 'a' && c <= 'z';
+  return c >= "a" && c <= "z";
 }
 
 /**

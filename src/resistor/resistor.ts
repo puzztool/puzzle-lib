@@ -7,50 +7,55 @@ export interface ResistorColor {
 }
 
 export const RESISTOR_COLOR_TABLE: readonly ResistorColor[] = [
-  {name: 'Black', colorCode: '#000000', multiplier: 1, value: 0},
+  { name: "Black", colorCode: "#000000", multiplier: 1, value: 0 },
   {
-    name: 'Brown',
-    colorCode: '#8B4513',
+    name: "Brown",
+    colorCode: "#8B4513",
     multiplier: 10,
     value: 1,
     toleranceInPercent: 1,
   },
   {
-    name: 'Red',
-    colorCode: '#FF0000',
+    name: "Red",
+    colorCode: "#FF0000",
     multiplier: 100,
     value: 2,
     toleranceInPercent: 2,
   },
-  {name: 'Orange', colorCode: '#EE7420', multiplier: 1000, value: 3},
-  {name: 'Yellow', colorCode: '#FFFF00', multiplier: 10000, value: 4},
+  { name: "Orange", colorCode: "#EE7420", multiplier: 1000, value: 3 },
+  { name: "Yellow", colorCode: "#FFFF00", multiplier: 10000, value: 4 },
   {
-    name: 'Green',
-    colorCode: '#008000',
+    name: "Green",
+    colorCode: "#008000",
     multiplier: 100000,
     value: 5,
     toleranceInPercent: 0.5,
   },
   {
-    name: 'Blue',
-    colorCode: '#0000FF',
+    name: "Blue",
+    colorCode: "#0000FF",
     multiplier: 1000000,
     value: 6,
     toleranceInPercent: 0.25,
   },
   {
-    name: 'Violet',
-    colorCode: '#800080',
+    name: "Violet",
+    colorCode: "#800080",
     multiplier: 10000000,
     value: 7,
     toleranceInPercent: 0.1,
   },
-  {name: 'Grey', colorCode: '#808080', multiplier: 100000000, value: 8},
-  {name: 'White', colorCode: '#FFFFFF', multiplier: 1000000000, value: 9},
-  {name: 'Gold', colorCode: '#AB8D3F', multiplier: 0.1, toleranceInPercent: 5},
+  { name: "Grey", colorCode: "#808080", multiplier: 100000000, value: 8 },
+  { name: "White", colorCode: "#FFFFFF", multiplier: 1000000000, value: 9 },
   {
-    name: 'Silver',
-    colorCode: '#C0C0C0',
+    name: "Gold",
+    colorCode: "#AB8D3F",
+    multiplier: 0.1,
+    toleranceInPercent: 5,
+  },
+  {
+    name: "Silver",
+    colorCode: "#C0C0C0",
     multiplier: 0.01,
     toleranceInPercent: 10,
   },
@@ -81,7 +86,7 @@ function applyMultiplier(value: number, multiplier: number): number {
     // Avoid floating point multiplication issues
     return value / (1 / multiplier);
   } else {
-    throw new RangeError('Invalid multiplier');
+    throw new RangeError("Invalid multiplier");
   }
 }
 
@@ -91,7 +96,7 @@ function applyMultiplier(value: number, multiplier: number): number {
  */
 export function getResistorValue(colors: ResistorColor[]): number {
   if (colors.length < 3 || colors.length > 4) {
-    throw new RangeError('Invalid resistor size');
+    throw new RangeError("Invalid resistor size");
   }
 
   let value = 0;

@@ -1,9 +1,9 @@
-import {toOrdinal} from '../conversion/character-conversion.js';
+import { toOrdinal } from "../conversion/character-conversion.js";
 
-const UPPER_A = 'A'.charCodeAt(0);
-const UPPER_Z = 'Z'.charCodeAt(0);
-const LOWER_A = 'a'.charCodeAt(0);
-const LOWER_Z = 'z'.charCodeAt(0);
+const UPPER_A = "A".charCodeAt(0);
+const UPPER_Z = "Z".charCodeAt(0);
+const LOWER_A = "a".charCodeAt(0);
+const LOWER_Z = "z".charCodeAt(0);
 const ALPHA_LENGTH = 26;
 
 function isUpperAlpha(code: number) {
@@ -28,7 +28,7 @@ export function isAlpha(ch: string): boolean {
  */
 export function rotateLetter(ch: string, rot: number): string {
   if (ch.length !== 1) {
-    throw new Error('Expected a single character');
+    throw new Error("Expected a single character");
   }
 
   rot %= ALPHA_LENGTH;
@@ -37,7 +37,7 @@ export function rotateLetter(ch: string, rot: number): string {
   }
 
   const code = ch.charCodeAt(0);
-  let base = 0;
+  let base: number;
   if (isLowerAlpha(code)) {
     base = LOWER_A;
   } else if (isUpperAlpha(code)) {
@@ -77,7 +77,7 @@ export function caesarRotate(text: string, rotation: number): string {
   for (const ch of text) {
     result.push(rotateLetter(ch, rotation));
   }
-  return result.join('');
+  return result.join("");
 }
 
 /**
@@ -106,7 +106,7 @@ export function vigenereEncrypt(text: string, key: string): string {
     }
   }
 
-  return result.join('');
+  return result.join("");
 }
 
 /**
@@ -124,7 +124,7 @@ export function vigenereDecrypt(text: string, key: string): string {
     }
   }
 
-  return result.join('');
+  return result.join("");
 }
 
 /**
@@ -148,7 +148,7 @@ export function autokeyEncrypt(text: string, key: string): string {
     }
   }
 
-  return result.join('');
+  return result.join("");
 }
 
 /**
@@ -173,5 +173,5 @@ export function autokeyDecrypt(text: string, key: string): string {
     }
   }
 
-  return result.join('');
+  return result.join("");
 }

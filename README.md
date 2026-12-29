@@ -21,9 +21,9 @@ puzzle-lib uses [subpath exports](https://nodejs.org/api/packages.html#subpath-e
 so you import from the specific module you need:
 
 ```ts
-import {caesarRotations, vigenereEncrypt} from 'puzzle-lib/cipher';
-import {decodeMorse} from 'puzzle-lib/morse';
-import {convertString} from 'puzzle-lib/conversion';
+import { caesarRotations, vigenereEncrypt } from "puzzle-lib/cipher";
+import { decodeMorse } from "puzzle-lib/morse";
+import { convertString } from "puzzle-lib/conversion";
 ```
 
 This enables tree-shaking — your bundler only includes the modules you
@@ -32,25 +32,25 @@ actually use.
 ### Quick examples
 
 ```ts
-import {caesarRotations, vigenereEncrypt} from 'puzzle-lib/cipher';
+import { caesarRotations, vigenereEncrypt } from "puzzle-lib/cipher";
 
 // Get all 26 Caesar cipher rotations
-caesarRotations('hello');
+caesarRotations("hello");
 
 // Vigenère encrypt
-vigenereEncrypt('hello', 'key'); // 'rijvs'
+vigenereEncrypt("hello", "key"); // 'rijvs'
 ```
 
 ```ts
-import {decodeMorse} from 'puzzle-lib/morse';
+import { decodeMorse } from "puzzle-lib/morse";
 
 // Decode morse code
-decodeMorse('.---- ..--- ...--'); // '123'
-decodeMorse('.... . .-.. .-.. --- / .-- --- .-. .-.. -..'); // 'HELLO WORLD'
+decodeMorse(".---- ..--- ...--"); // '123'
+decodeMorse(".... . .-.. .-.. --- / .-- --- .-. .-.. -.."); // 'HELLO WORLD'
 ```
 
 ```ts
-import {lookupBrailleEncoding} from 'puzzle-lib/braille';
+import { lookupBrailleEncoding } from "puzzle-lib/braille";
 
 // Look up a braille encoding
 const result = lookupBrailleEncoding(0b101010);
@@ -88,10 +88,12 @@ $ npm install
 $ npm test
 ```
 
-To lint:
+To lint and format:
 
 ```console
 $ npm run lint
+$ npm run format:check
+$ npm run format
 ```
 
 To use local changes in another project:

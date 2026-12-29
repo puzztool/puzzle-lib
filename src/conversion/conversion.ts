@@ -1,4 +1,4 @@
-import {CharacterEncoding} from './character-encoding.js';
+import { CharacterEncoding } from "./character-encoding.js";
 
 const BINARY_REGEX = /^[01]+$/;
 const TERNARY_REGEX = /^[0-2]{3}$/;
@@ -14,7 +14,7 @@ function appearsTernary(str: string): boolean {
 
 function asciiPrintable(index: number): string {
   if (index < 32 || index > 126) {
-    return '';
+    return "";
   }
   return String.fromCharCode(index);
 }
@@ -87,7 +87,7 @@ export function convertCharacter(
   const encoding = forcedCharacterEncoding ?? determineCharacterEncoding(input);
 
   if (encoding === CharacterEncoding.None) {
-    return '';
+    return "";
   }
 
   if (encoding === CharacterEncoding.Latin) {
@@ -102,7 +102,7 @@ export function convertCharacter(
   if (encoding === CharacterEncoding.Hexadecimal) {
     const hex = Number.parseInt(input, 16);
     if (Number.isNaN(hex)) {
-      return '';
+      return "";
     }
     return asciiPrintable(hex);
   }
@@ -125,7 +125,7 @@ export function convertCharacter(
     return asciiPrintable(ternary + asciiOffset);
   }
 
-  return '';
+  return "";
 }
 
 // Auto-chunk a continuous binary string into 8-bit, 7-bit, or 5-bit groups.
@@ -141,13 +141,13 @@ function chunkBinary(token: string): string[] {
         : token.length % 5 === 0
           ? 5
           : 8;
-  return token.match(new RegExp(`.{1,${chunkSize}}`, 'g'))!;
+  return token.match(new RegExp(`.{1,${chunkSize}}`, "g"))!;
 }
 
 function splitString(input: string): string[] {
   return input
-    .split(' ')
-    .filter(item => item !== '')
+    .split(" ")
+    .filter((item) => item !== "")
     .flatMap(chunkBinary);
 }
 
@@ -157,7 +157,7 @@ function splitString(input: string): string[] {
  * and picks whichever produces more printable results.
  */
 export function determineStringEncoding(input: string): CharacterEncoding {
-  const encodingCount: {[index: number]: number} = {};
+  const encodingCount: { [index: number]: number } = {};
   const parsed = splitString(input);
   const encodingKeys: number[] = [];
 
@@ -192,12 +192,12 @@ export function determineStringEncoding(input: string): CharacterEncoding {
 
   if (hasHex && maxIsDecimal) {
     const hexPrintable = parsed.filter(
-      t =>
+      (t) =>
         appearsHexPrintable(t) &&
-        convertCharacter(t, CharacterEncoding.Hexadecimal) !== '',
+        convertCharacter(t, CharacterEncoding.Hexadecimal) !== "",
     ).length;
     const decPrintable = parsed.filter(
-      t => convertCharacter(t, maxEncoding) !== '',
+      (t) => convertCharacter(t, maxEncoding) !== "",
     ).length;
 
     if (hexPrintable > decPrintable) {
@@ -219,12 +219,12 @@ export function convertString(input: string, homogeneous: boolean): string {
     const encoding = determineStringEncoding(input);
     return split.reduce(
       (result, letter) => result + convertCharacter(letter, encoding),
-      '',
+      "",
     );
   } else {
     return split.reduce(
       (result, letter) => result + convertCharacter(letter),
-      '',
+      "",
     );
   }
 }

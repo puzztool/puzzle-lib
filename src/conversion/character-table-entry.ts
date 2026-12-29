@@ -2,7 +2,7 @@ export class CharacterTableEntry {
   private static getValue(value: number, base: number, maxValue: number) {
     return value
       .toString(base)
-      .padStart(Math.ceil(Math.log(maxValue) / Math.log(base)), '0');
+      .padStart(Math.ceil(Math.log(maxValue) / Math.log(base)), "0");
   }
 
   readonly character: string;

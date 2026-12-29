@@ -7,4 +7,4 @@ export {
   rotateLetter,
   vigenereDecrypt,
   vigenereEncrypt,
-} from './cipher.js';
+} from "./cipher.js";

@@ -4,7 +4,7 @@
 // Definitions: https://github.com/DefinitelyTyped/DefinitelyTyped
 // TypeScript Version: 2.8
 
-declare module 'trie-prefix-tree' {
+declare module "trie-prefix-tree" {
   function Trie(strings: string[]): {
     /**
      * Get a string representation of the trie
@@ -13,7 +13,7 @@ declare module 'trie-prefix-tree' {
     /**
      * Get the generated raw trie object
      */
-    tree(): {};
+    tree(): object;
     /**
      * Add a new word to the trie
      */

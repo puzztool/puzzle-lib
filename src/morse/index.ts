@@ -11,5 +11,5 @@ export {
   MORSE_WORD_DIVIDER,
   parseMorseString,
   reverseMorse,
-} from './morse.js';
-export {MorseEncoding} from './encoding.js';
+} from "./morse.js";
+export { MorseEncoding } from "./encoding.js";

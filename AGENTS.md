@@ -11,22 +11,25 @@ puzzle-lib is a TypeScript library providing encoding, decoding, and puzzle-solv
 
 ## Commands
 
-- `npm run compile` — Compile TypeScript with `tsc`
+- `npm run build` — Compile TypeScript with `tsc`
 - `npm test` — Type-check and run tests (vitest)
-- `npm run lint` — Lint with `gts lint` (ESLint + Prettier via Google TypeScript Style)
-- `npm run fix` — Auto-fix lint and formatting issues with `gts fix`
+- `npm run lint` — Run ESLint
+- `npm run lint:fix` — Auto-fix ESLint issues
+- `npm run format` — Format all files with Prettier
+- `npm run format:check` — Check formatting without writing
 
 ## Before Committing
 
 Always run the following before committing changes:
 
 ```sh
-npm run fix
+npm run format
 npm run lint
+npm run build
 npm test
 ```
 
-`gts lint` enforces both ESLint rules and Prettier formatting. CI runs `npm run lint` separately from tests, so formatting issues will cause CI failures even if tests pass. Running `npm run fix` first will auto-correct most issues.
+CI runs `lint` and `format:check` separately from build and tests, so formatting issues will cause CI failures even if tests pass.
 
 When adding or changing any public API (new exports, renamed functions, changed signatures), update the following documentation:
 
@@ -52,8 +55,9 @@ When adding or changing any public API (new exports, renamed functions, changed 
 
 ## Code Style
 
-- Uses [Google TypeScript Style (gts)](https://github.com/google/gts)
-- Prettier formatting is enforced via `gts lint`
+- TypeScript with strict mode
+- Prettier for formatting (runs in CI)
+- ESLint with `@eslint/js` recommended, `typescript-eslint` recommended, and `eslint-config-prettier`
 - File and folder names under `src/` and `test/` must be **kebab-case** (enforced by `eslint-plugin-check-file`)
 
 ## Module Structure (ESM)

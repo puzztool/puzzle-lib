@@ -1,4 +1,4 @@
-import {describe, it, expect} from 'vitest';
+import { describe, it, expect } from "vitest";
 import {
   RESISTOR_COLOR_TABLE,
   INVALID_RESISTOR,
@@ -7,7 +7,7 @@ import {
   getResistorDisplayValue,
   hasResistorValue,
   hasResistorTolerance,
-} from '../src/resistor/index.js';
+} from "../src/resistor/index.js";
 
 const {
   Black: BLACK,
@@ -24,8 +24,8 @@ const {
   Silver: SILVER,
 } = ResistorColors;
 
-describe('Resistor', () => {
-  it('Valid 3 Color Resistors', () => {
+describe("Resistor", () => {
+  it("Valid 3 Color Resistors", () => {
     expect(getResistorValue([BROWN, BLACK, ORANGE])).toBe(10000);
     expect(getResistorValue([GREEN, BLUE, RED])).toBe(5600);
     expect(getResistorValue([RED, ORANGE, BROWN])).toBe(230);
@@ -35,64 +35,64 @@ describe('Resistor', () => {
     expect(getResistorValue([RED, ORANGE, WHITE])).toBe(23000000000);
   });
 
-  it('Valid 4 Color Resistors', () => {
+  it("Valid 4 Color Resistors", () => {
     expect(getResistorValue([BROWN, YELLOW, VIOLET, BLACK])).toBe(147);
     expect(getResistorValue([GREY, WHITE, VIOLET, GREEN])).toBe(89700000);
   });
 
-  it('Leading Black', () => {
+  it("Leading Black", () => {
     expect(getResistorValue([BLACK, BLACK, BLACK])).toBe(0);
     expect(getResistorValue([BLACK, BROWN, BLACK])).toBe(1);
   });
 
-  it('Invalid Resistors', () => {
+  it("Invalid Resistors", () => {
     expect(getResistorValue([GOLD, RED, RED])).toBe(INVALID_RESISTOR);
     expect(getResistorValue([ORANGE, RED, SILVER, YELLOW])).toBe(
       INVALID_RESISTOR,
     );
   });
 
-  it('Tolerance', () => {
+  it("Tolerance", () => {
     expect(hasResistorTolerance(GOLD)).toBe(true);
     expect(hasResistorTolerance(BLACK)).toBe(false);
   });
 
-  it('Value', () => {
+  it("Value", () => {
     expect(hasResistorValue(GOLD)).toBe(false);
     expect(hasResistorValue(BLACK)).toBe(true);
   });
 
-  it('Too Short', () => {
+  it("Too Short", () => {
     expect(() => getResistorValue([])).toThrow(/Invalid resistor size/);
     expect(() => getResistorValue([RED, RED])).toThrow(/Invalid resistor size/);
   });
 
-  it('Too Long', () => {
+  it("Too Long", () => {
     expect(() => getResistorValue([RED, ORANGE, YELLOW, GREEN, BLUE])).toThrow(
       /Invalid resistor size/,
     );
   });
 
-  it('Tolerance display', () => {
+  it("Tolerance display", () => {
     expect(GOLD.toleranceInPercent).toBe(5);
   });
 
-  it('Rounding', () => {
+  it("Rounding", () => {
     expect(getResistorValue([YELLOW, GREEN, WHITE, GOLD])).toBe(45.9);
   });
 
-  it('Display Values', () => {
-    expect(getResistorDisplayValue(0)).toBe('0');
-    expect(getResistorDisplayValue(0.3)).toBe('0.3');
-    expect(getResistorDisplayValue(1)).toBe('1');
-    expect(getResistorDisplayValue(999)).toBe('999');
-    expect(getResistorDisplayValue(1000)).toBe('1k');
-    expect(getResistorDisplayValue(1200)).toBe('1.2k');
-    expect(getResistorDisplayValue(30000000)).toBe('30M');
-    expect(getResistorDisplayValue(45900000000)).toBe('45.9G');
+  it("Display Values", () => {
+    expect(getResistorDisplayValue(0)).toBe("0");
+    expect(getResistorDisplayValue(0.3)).toBe("0.3");
+    expect(getResistorDisplayValue(1)).toBe("1");
+    expect(getResistorDisplayValue(999)).toBe("999");
+    expect(getResistorDisplayValue(1000)).toBe("1k");
+    expect(getResistorDisplayValue(1200)).toBe("1.2k");
+    expect(getResistorDisplayValue(30000000)).toBe("30M");
+    expect(getResistorDisplayValue(45900000000)).toBe("45.9G");
   });
 
-  it('ResistorColors matches RESISTOR_COLOR_TABLE entries', () => {
+  it("ResistorColors matches RESISTOR_COLOR_TABLE entries", () => {
     expect(ResistorColors.Black).toBe(RESISTOR_COLOR_TABLE[0]);
     expect(ResistorColors.Brown).toBe(RESISTOR_COLOR_TABLE[1]);
     expect(ResistorColors.Red).toBe(RESISTOR_COLOR_TABLE[2]);

@@ -62,11 +62,13 @@
     "src"
   ],
   "scripts": {
-    "clean": "gts clean",
-    "compile": "tsc",
-    "fix": "gts fix",
-    "lint": "gts lint",
-    "prepare": "npm run compile",
+    "build": "tsc",
+    "clean": "node -e \"require('fs').rmSync('build', { recursive: true, force: true })\"",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint . --report-unused-disable-directives --max-warnings 0",
+    "lint:fix": "eslint . --report-unused-disable-directives --max-warnings 0 --fix",
+    "prepare": "npm run build",
     "pretest": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest"
@@ -85,10 +87,14 @@
     "node": "^22.13.0 || >=24.0.0"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@types/node": "^22.20.1",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-check-file": "^3.3.2",
-    "gts": "^7.0.0",
+    "prettier": "^3.9.1",
     "typescript": "^6.0.3",
+    "typescript-eslint": "^8.79.0",
     "vitest": "^4.1.10"
   },
   "dependencies": {

@@ -11,7 +11,7 @@ function roundInternal(
   }
 
   if (sigFigs <= 0) {
-    throw new RangeError('sigFigs value must be positive');
+    throw new RangeError("sigFigs value must be positive");
   }
 
   const factor = getFactor(num, sigFigs);
@@ -28,13 +28,10 @@ function roundInternal(
 
 function getFactor(num: number, sigFigs: number): number {
   const absNum = Math.abs(num);
-  let digits = 0;
-
-  if (absNum < 1) {
-    digits = -sigFigs;
-  } else {
-    digits = Math.ceil(Math.log(absNum) / Math.log(10)) - sigFigs;
-  }
+  const digits =
+    absNum < 1
+      ? -sigFigs
+      : Math.ceil(Math.log(absNum) / Math.log(10)) - sigFigs;
 
   if (digits < 0) {
     return -Math.pow(10, Math.abs(digits));
