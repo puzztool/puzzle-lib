@@ -42,6 +42,14 @@ vigenereEncrypt("hello", "key"); // 'rijvs'
 ```
 
 ```ts
+import { affineDecrypt, affineEncrypt } from "puzzle-lib/cipher";
+
+// Affine encrypt (multiplier 5, shift 8) and decrypt again
+affineEncrypt("AFFINE CIPHER", 5, 8); // 'IHHWVC SWFRCP'
+affineDecrypt("IHHWVC SWFRCP", 5, 8); // 'AFFINE CIPHER'
+```
+
+```ts
 import { decodeMorse } from "puzzle-lib/morse";
 
 // Decode morse code
@@ -78,7 +86,7 @@ const result = solveProvable(decoded, decoded.givens);
 | Module      | Import path              | Description                                               |
 | ----------- | ------------------------ | --------------------------------------------------------- |
 | Braille     | `puzzle-lib/braille`     | Braille encoding/decoding                                 |
-| Cipher      | `puzzle-lib/cipher`      | Caesar, Vigenère, and Autokey ciphers                     |
+| Cipher      | `puzzle-lib/cipher`      | Caesar, Vigenère, Autokey, and Affine ciphers             |
 | Common      | `puzzle-lib/common`      | Shared types (`EncodingCategory`, `CharacterImage`, etc.) |
 | Conversion  | `puzzle-lib/conversion`  | Character encoding conversion and ASCII/ordinal tables    |
 | Morse       | `puzzle-lib/morse`       | Morse code encoding/decoding                              |

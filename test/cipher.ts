@@ -8,6 +8,8 @@ import {
   autokeyDecrypt,
   rotateLetter,
   isAlpha,
+  affineEncrypt,
+  affineDecrypt,
 } from "../src/cipher/index.js";
 
 describe("Cipher", () => {
@@ -159,6 +161,53 @@ describe("Cipher", () => {
 
       expect(autokeyEncrypt("", "QUEENLY")).toBe("");
       expect(autokeyDecrypt("", "QUEENLY")).toBe("");
+    });
+  });
+  describe("affineEncrypt / affineDecrypt", () => {
+    it("encrypt - Basic tests", () => {
+      expect(affineEncrypt("AFFINE CIPHER", 5, 8)).toBe("IHHWVC SWFRCP");
+      expect(affineEncrypt("Affine Cipher", 5, 8)).toBe("Ihhwvc Swfrcp");
+      expect(affineEncrypt("ATTACK AT DAWN", 3, 7)).toBe("HMMHNL HM QHVU");
+      expect(affineEncrypt("abc", 1, 0)).toBe("abc");
+    });
+
+    it("decrypt - Basic tests", () => {
+      expect(affineDecrypt("IHHWVC SWFRCP", 5, 8)).toBe("AFFINE CIPHER");
+      expect(affineDecrypt("Ihhwvc Swfrcp", 5, 8)).toBe("Affine Cipher");
+      expect(affineDecrypt("HMMHNL HM QHVU", 3, 7)).toBe("ATTACK AT DAWN");
+      expect(affineDecrypt("abc", 1, 0)).toBe("abc");
+    });
+
+    it("encrypt/decrypt - Round trips every valid multiplier", () => {
+      const text = "The Quick Brown Fox! 123";
+      for (const a of [1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25]) {
+        for (const b of [-26, -5, 0, 1, 7, 25, 99]) {
+          expect(affineDecrypt(affineEncrypt(text, a, b), a, b)).toBe(text);
+        }
+      }
+    });
+
+    it("leaves non-letter characters unchanged", () => {
+      expect(affineEncrypt("a1 b2, c3!", 5, 8)).toBe("i1 n2, s3!");
+    });
+
+    it("normalizes negative and large values", () => {
+      expect(affineEncrypt("abc", 5, -18)).toBe(affineEncrypt("abc", 5, 8));
+      expect(affineEncrypt("abc", 31, 8)).toBe(affineEncrypt("abc", 5, 8));
+      expect(affineEncrypt("abc", -1, 8)).toBe("ihg");
+    });
+
+    it("encrypt/decrypt - Empty", () => {
+      expect(affineEncrypt("", 5, 8)).toBe("");
+      expect(affineDecrypt("", 5, 8)).toBe("");
+    });
+
+    it("rejects multipliers that are not coprime to 26", () => {
+      for (const a of [0, 2, 4, 13, 26, 5.5]) {
+        expect(() => affineEncrypt("abc", a, 8)).toThrow();
+        expect(() => affineDecrypt("abc", a, 8)).toThrow();
+      }
+      expect(() => affineEncrypt("abc", Number.NaN, 8)).toThrow();
     });
   });
 });

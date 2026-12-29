@@ -1,3 +1,4 @@
+export { affineDecrypt, affineEncrypt } from "./affine.js";
 export {
   autokeyDecrypt,
   autokeyEncrypt,

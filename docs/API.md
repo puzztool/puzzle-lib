@@ -26,10 +26,12 @@ import {
 
 ## `puzzle-lib/cipher`
 
-Caesar, Vigenère, and Autokey cipher operations.
+Caesar, Vigenère, Autokey, and Affine cipher operations.
 
 ```ts
 import {
+  affineDecrypt,
+  affineEncrypt,
   autokeyDecrypt,
   autokeyEncrypt,
   caesarRotate,
@@ -51,6 +53,8 @@ import {
 | `autokeyEncrypt(text, key)`   | Function | Encrypt text using the Autokey cipher    |
 | `autokeyDecrypt(text, key)`   | Function | Decrypt text using the Autokey cipher    |
 | `isAlpha(char)`               | Function | Check if a character is alphabetic       |
+| `affineEncrypt(text, a, b)`   | Function | Encrypt text using the Affine cipher     |
+| `affineDecrypt(text, a, b)`   | Function | Decrypt text using the Affine cipher     |
 
 ## `puzzle-lib/common`
 
