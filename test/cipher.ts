@@ -8,6 +8,8 @@ import {
   autokeyDecrypt,
   rotateLetter,
   isAlpha,
+  playfairEncrypt,
+  playfairDecrypt,
 } from "../src/cipher/index.js";
 
 describe("Cipher", () => {
@@ -159,6 +161,58 @@ describe("Cipher", () => {
 
       expect(autokeyEncrypt("", "QUEENLY")).toBe("");
       expect(autokeyDecrypt("", "QUEENLY")).toBe("");
+    });
+  });
+  describe("playfairEncrypt / playfairDecrypt", () => {
+    const KEY = "playfair example";
+
+    it("encrypt - Basic tests", () => {
+      expect(playfairEncrypt("Hide the gold in the tree stump", KEY)).toBe(
+        "BMODZBXDNABEKUDMUIXMMOUVIF",
+      );
+      expect(playfairEncrypt("instruments", "monarchy")).toBe("GATLMZCLRQXA");
+    });
+
+    it("decrypt - Basic tests", () => {
+      expect(playfairDecrypt("BMODZBXDNABEKUDMUIXMMOUVIF", KEY)).toBe(
+        "HIDETHEGOLDINTHETREXESTUMP",
+      );
+      expect(playfairDecrypt("GATLMZCLRQXA", "monarchy")).toBe("INSTRUMENTSX");
+    });
+
+    it("treats J as I and drops non-letters", () => {
+      expect(playfairEncrypt("Jumps, 123!", "monarchy")).toBe(
+        playfairEncrypt("IUMPS", "monarchy"),
+      );
+      expect(playfairEncrypt("a b", "key")).toBe(playfairEncrypt("ab", "key"));
+    });
+
+    it("inserts the filler between doubled letters and pads an odd tail", () => {
+      // "AAB" becomes the digraphs AQ and AB, exactly as "AQAB" does.
+      expect(playfairEncrypt("AAB", "key", "Q")).toBe(
+        playfairEncrypt("AQAB", "key", "Q"),
+      );
+      // A trailing odd letter is padded with the filler, as if it were typed.
+      expect(playfairEncrypt("A", KEY)).toBe(playfairEncrypt("AX", KEY));
+    });
+
+    it("encrypt/decrypt - Round trips letters with fillers kept", () => {
+      const plain = "THEQUICKBROWNFOXJUMPEDOVERTHELAZYDOG";
+      const cipher = playfairEncrypt(plain, KEY);
+      expect(playfairDecrypt(cipher, KEY)).toBe(
+        "THEQUICKBROWNFOXIUMPEDOVERTHELAZYDOG",
+      );
+    });
+
+    it("encrypt/decrypt - Empty", () => {
+      expect(playfairEncrypt("", KEY)).toBe("");
+      expect(playfairDecrypt("", KEY)).toBe("");
+    });
+
+    it("rejects an invalid filler", () => {
+      expect(() => playfairEncrypt("abc", KEY, "XY")).toThrow();
+      expect(() => playfairEncrypt("abc", KEY, "1")).toThrow();
+      expect(() => playfairEncrypt("abc", KEY, "J")).toThrow();
     });
   });
 });

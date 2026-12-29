@@ -8,3 +8,5 @@ export {
   vigenereDecrypt,
   vigenereEncrypt,
 } from "./cipher.js";
+
+export { playfairDecrypt, playfairEncrypt } from "./playfair.js";
