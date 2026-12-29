@@ -8,3 +8,4 @@ export {
   vigenereDecrypt,
   vigenereEncrypt,
 } from "./cipher.js";
+export { xorDecrypt, xorEncrypt, xorPrettyFormat } from "./xor.js";
