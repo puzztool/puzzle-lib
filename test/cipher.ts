@@ -8,6 +8,10 @@ import {
   autokeyDecrypt,
   rotateLetter,
   isAlpha,
+  affineEncrypt,
+  affineDecrypt,
+  modInverse,
+  isValidAffineKey,
 } from "../src/cipher/index.js";
 
 describe("Cipher", () => {
@@ -159,6 +163,162 @@ describe("Cipher", () => {
 
       expect(autokeyEncrypt("", "QUEENLY")).toBe("");
       expect(autokeyDecrypt("", "QUEENLY")).toBe("");
+    });
+  });
+
+  describe("isValidAffineKey", () => {
+    it("accepts all values in 0..25 coprime with 26", () => {
+      const validKeys = [1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25];
+      for (const a of validKeys) {
+        expect(isValidAffineKey(a)).toBe(true);
+      }
+    });
+
+    it("rejects all values in 0..25 not coprime with 26", () => {
+      const invalidKeys = [0, 2, 4, 6, 8, 10, 12, 13, 14, 16, 18, 20, 22, 24];
+      for (const a of invalidKeys) {
+        expect(isValidAffineKey(a)).toBe(false);
+      }
+    });
+
+    it("handles negative, large, and non-integer values", () => {
+      expect(isValidAffineKey(-1)).toBe(true);
+      expect(isValidAffineKey(-5)).toBe(true);
+      expect(isValidAffineKey(27)).toBe(true);
+      expect(isValidAffineKey(31)).toBe(true);
+
+      expect(isValidAffineKey(-2)).toBe(false);
+      expect(isValidAffineKey(-13)).toBe(false);
+      expect(isValidAffineKey(26)).toBe(false);
+      expect(isValidAffineKey(52)).toBe(false);
+      expect(isValidAffineKey(1.5)).toBe(false);
+      expect(isValidAffineKey(Number.NaN)).toBe(false);
+      expect(isValidAffineKey(Number.POSITIVE_INFINITY)).toBe(false);
+      expect(isValidAffineKey(Number.NEGATIVE_INFINITY)).toBe(false);
+    });
+  });
+
+  describe("modInverse", () => {
+    it("computes modular inverses mod 26 for all valid keys", () => {
+      const pairs: [number, number][] = [
+        [1, 1],
+        [3, 9],
+        [5, 21],
+        [7, 15],
+        [9, 3],
+        [11, 19],
+        [15, 7],
+        [17, 23],
+        [19, 11],
+        [21, 5],
+        [23, 17],
+        [25, 25],
+      ];
+
+      for (const [a, expected] of pairs) {
+        expect(modInverse(a, 26)).toBe(expected);
+        expect((a * modInverse(a, 26)) % 26).toBe(1);
+      }
+    });
+
+    it("works for arbitrary moduli and negative or large inputs", () => {
+      expect(modInverse(3, 11)).toBe(4);
+      expect(modInverse(10, 17)).toBe(12);
+      expect(modInverse(7, 10)).toBe(3);
+      expect(modInverse(1, 1)).toBe(0);
+      expect(modInverse(5, 1)).toBe(0);
+      expect(modInverse(-5, 26)).toBe(5);
+      expect(modInverse(-1, 26)).toBe(25);
+      expect(modInverse(31, 26)).toBe(21);
+    });
+
+    it("throws on invalid or non-coprime inputs", () => {
+      expect(() => modInverse(0, 26)).toThrow(RangeError);
+      expect(() => modInverse(2, 26)).toThrow(RangeError);
+      expect(() => modInverse(13, 26)).toThrow(RangeError);
+      expect(() => modInverse(6, 9)).toThrow(RangeError);
+      expect(() => modInverse(5, 0)).toThrow(RangeError);
+      expect(() => modInverse(5, -26)).toThrow(RangeError);
+      expect(() => modInverse(1.5, 26)).toThrow(RangeError);
+      expect(() => modInverse(5, 26.5)).toThrow(RangeError);
+      expect(() => modInverse(Number.NaN, 26)).toThrow(RangeError);
+    });
+  });
+
+  describe("affineEncrypt / affineDecrypt", () => {
+    it("encrypts and decrypts known test vectors", () => {
+      expect(affineEncrypt("AFFINE CIPHER", 5, 8)).toBe("IHHWVC SWFRCP");
+      expect(affineDecrypt("IHHWVC SWFRCP", 5, 8)).toBe("AFFINE CIPHER");
+
+      expect(affineEncrypt("ABCDEFGHIJKLMNOPQRSTUVWXYZ", 25, 25)).toBe(
+        "ZYXWVUTSRQPONMLKJIHGFEDCBA",
+      );
+      expect(affineDecrypt("ZYXWVUTSRQPONMLKJIHGFEDCBA", 25, 25)).toBe(
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+      );
+
+      expect(affineEncrypt("Hello, World! 123", 5, 8)).toBe(
+        "Rclla, Oaplx! 123",
+      );
+      expect(affineDecrypt("Rclla, Oaplx! 123", 5, 8)).toBe(
+        "Hello, World! 123",
+      );
+    });
+
+    it("handles empty text and non-alpha characters", () => {
+      expect(affineEncrypt("", 5, 8)).toBe("");
+      expect(affineDecrypt("", 5, 8)).toBe("");
+      expect(affineEncrypt("12345 !@#", 7, 3)).toBe("12345 !@#");
+      expect(affineDecrypt("12345 !@#", 7, 3)).toBe("12345 !@#");
+    });
+
+    it("handles negative and large keys", () => {
+      expect(affineEncrypt("AFFINE CIPHER", 5, 34)).toBe("IHHWVC SWFRCP");
+      expect(affineEncrypt("AFFINE CIPHER", 5, -18)).toBe("IHHWVC SWFRCP");
+      expect(affineEncrypt("AFFINE CIPHER", 31, 8)).toBe("IHHWVC SWFRCP");
+      expect(affineEncrypt("AFFINE CIPHER", -21, 8)).toBe("IHHWVC SWFRCP");
+
+      expect(affineDecrypt("IHHWVC SWFRCP", 5, 34)).toBe("AFFINE CIPHER");
+      expect(affineDecrypt("IHHWVC SWFRCP", 5, -18)).toBe("AFFINE CIPHER");
+      expect(affineDecrypt("IHHWVC SWFRCP", 31, 8)).toBe("AFFINE CIPHER");
+      expect(affineDecrypt("IHHWVC SWFRCP", -21, 8)).toBe("AFFINE CIPHER");
+    });
+
+    it("round-trips for all valid a and b in -100..100", () => {
+      const validKeys = [1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25];
+      const sample = "The Quick Brown Fox Jumps Over 13 Lazy Dogs!";
+
+      for (const a of validKeys) {
+        for (let b = -100; b <= 100; b++) {
+          const encrypted = affineEncrypt(sample, a, b);
+          expect(affineDecrypt(encrypted, a, b)).toBe(sample);
+        }
+      }
+    });
+
+    it("matches caesarRotate when a = 1", () => {
+      const sample = "Hello, World! AbCdEfGzZ 09";
+      for (let b = -52; b <= 52; b++) {
+        expect(affineEncrypt(sample, 1, b)).toBe(caesarRotate(sample, b));
+        expect(affineDecrypt(sample, 1, b)).toBe(caesarRotate(sample, -b));
+      }
+    });
+
+    it("throws on invalid keys", () => {
+      const invalidA = [0, 2, 4, 6, 8, 10, 12, 13, 14, 26, -2, -13, 1.5];
+      for (const a of invalidA) {
+        expect(() => affineEncrypt("HELLO", a, 5)).toThrow(RangeError);
+        expect(() => affineDecrypt("HELLO", a, 5)).toThrow(RangeError);
+        expect(() => affineEncrypt("", a, 5)).toThrow(RangeError);
+        expect(() => affineDecrypt("", a, 5)).toThrow(RangeError);
+      }
+
+      expect(() => affineEncrypt("HELLO", Number.NaN, 5)).toThrow(RangeError);
+      expect(() => affineDecrypt("HELLO", Number.NaN, 5)).toThrow(RangeError);
+      expect(() => affineEncrypt("HELLO", 5, 1.5)).toThrow(RangeError);
+      expect(() => affineDecrypt("HELLO", 5, 1.5)).toThrow(RangeError);
+      expect(() => affineEncrypt("HELLO", 5, Number.NaN)).toThrow(RangeError);
+      expect(() => affineDecrypt("HELLO", 5, Number.NaN)).toThrow(RangeError);
     });
   });
 });
