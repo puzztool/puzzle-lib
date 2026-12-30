@@ -10,6 +10,8 @@ import {
   isAlpha,
   affineEncrypt,
   affineDecrypt,
+  isValidAffineKey,
+  modInverse,
 } from "../src/cipher/index.js";
 
 describe("Cipher", () => {
@@ -163,6 +165,78 @@ describe("Cipher", () => {
       expect(autokeyDecrypt("", "QUEENLY")).toBe("");
     });
   });
+
+  describe("isValidAffineKey", () => {
+    it("accepts the multipliers coprime to 26", () => {
+      for (const a of [1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25]) {
+        expect(isValidAffineKey(a)).toBe(true);
+      }
+    });
+
+    it("rejects everything else", () => {
+      for (const a of [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        13,
+        14,
+        26,
+        52,
+        5.5,
+        Number.NaN,
+      ]) {
+        expect(isValidAffineKey(a)).toBe(false);
+      }
+    });
+
+    it("normalizes values outside 1..25", () => {
+      expect(isValidAffineKey(-1)).toBe(true);
+      expect(isValidAffineKey(27)).toBe(true);
+      expect(isValidAffineKey(-2)).toBe(false);
+    });
+  });
+
+  describe("modInverse", () => {
+    it("returns the inverse of every valid affine key", () => {
+      const expected: [number, number][] = [
+        [1, 1],
+        [3, 9],
+        [5, 21],
+        [7, 15],
+        [9, 3],
+        [11, 19],
+        [15, 7],
+        [17, 23],
+        [19, 11],
+        [21, 5],
+        [23, 17],
+        [25, 25],
+      ];
+      for (const [a, inverse] of expected) {
+        expect(modInverse(a, 26)).toBe(inverse);
+        expect((a * inverse) % 26).toBe(1);
+      }
+    });
+
+    it("works for other moduli and negative values", () => {
+      expect(modInverse(7, 40)).toBe(23);
+      expect(modInverse(-1, 26)).toBe(25);
+      expect(modInverse(3, 7)).toBe(5);
+    });
+
+    it("throws when there is no inverse", () => {
+      expect(() => modInverse(2, 26)).toThrow();
+      expect(() => modInverse(13, 26)).toThrow();
+      expect(() => modInverse(5, 0)).toThrow();
+      expect(() => modInverse(5, -3)).toThrow();
+      expect(() => modInverse(2.5, 26)).toThrow();
+    });
+  });
+
   describe("affineEncrypt / affineDecrypt", () => {
     it("encrypt - Basic tests", () => {
       expect(affineEncrypt("AFFINE CIPHER", 5, 8)).toBe("IHHWVC SWFRCP");
@@ -200,6 +274,13 @@ describe("Cipher", () => {
     it("encrypt/decrypt - Empty", () => {
       expect(affineEncrypt("", 5, 8)).toBe("");
       expect(affineDecrypt("", 5, 8)).toBe("");
+    });
+
+    it("matches caesarRotate when the multiplier is 1", () => {
+      const text = "The Quick Brown Fox! 123";
+      for (const b of [0, 1, 5, 13, 25]) {
+        expect(affineEncrypt(text, 1, b)).toBe(caesarRotate(text, b));
+      }
     });
 
     it("rejects multipliers that are not coprime to 26", () => {
