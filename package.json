@@ -12,6 +12,10 @@
       "types": "./build/src/cipher/index.d.ts",
       "default": "./build/src/cipher/index.js"
     },
+    "./color": {
+      "types": "./build/src/color/index.d.ts",
+      "default": "./build/src/color/index.js"
+    },
     "./common": {
       "types": "./build/src/common/index.d.ts",
       "default": "./build/src/common/index.js"
