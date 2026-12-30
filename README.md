@@ -1,6 +1,7 @@
 # puzzle-lib
 
-![puzzle-lib CI](https://github.com/puzztool/puzzle-lib/workflows/puzzle-lib%20CI/badge.svg)
+[![puzzle-lib CI](https://github.com/puzztool/puzzle-lib/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/puzztool/puzzle-lib/actions/workflows/ci.yml)
+[![Publish to npm](https://github.com/puzztool/puzzle-lib/actions/workflows/publish.yml/badge.svg)](https://github.com/puzztool/puzzle-lib/actions/workflows/publish.yml)
 [![npm](https://img.shields.io/npm/v/puzzle-lib.svg)](https://www.npmjs.com/package/puzzle-lib)
 
 A TypeScript library of puzzle-solving algorithms. Includes tools for ciphers,
