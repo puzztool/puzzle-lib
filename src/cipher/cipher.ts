@@ -175,3 +175,37 @@ export function autokeyDecrypt(text: string, key: string): string {
 
   return result.join("");
 }
+
+/**
+ * Encrypts or decrypts text using the repeating-key XOR cipher.
+ *
+ * XOR is symmetric, so the same function is used for both directions.
+ * When `replacement` is provided, output characters outside the printable
+ * ASCII range (0x20-0x7E) are replaced with it, which is useful for showing
+ * the result of decoding with the wrong key.
+ */
+export function xorCipher(
+  text: string,
+  key: string,
+  replacement?: string,
+): string {
+  const keyChars = Array.from(key, (ch) => ch.codePointAt(0) ?? 0);
+  if (keyChars.length === 0) {
+    return text;
+  }
+
+  const result: string[] = [];
+  let keyIndex = 0;
+  for (const ch of text) {
+    const code =
+      (ch.codePointAt(0) ?? 0) ^ keyChars[keyIndex % keyChars.length];
+    keyIndex++;
+    if (replacement !== undefined && (code < 0x20 || code > 0x7e)) {
+      result.push(replacement);
+    } else {
+      result.push(String.fromCodePoint(code));
+    }
+  }
+
+  return result.join("");
+}

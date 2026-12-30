@@ -8,6 +8,7 @@ import {
   autokeyDecrypt,
   rotateLetter,
   isAlpha,
+  xorCipher,
 } from "../src/cipher/index.js";
 
 describe("Cipher", () => {
@@ -159,6 +160,35 @@ describe("Cipher", () => {
 
       expect(autokeyEncrypt("", "QUEENLY")).toBe("");
       expect(autokeyDecrypt("", "QUEENLY")).toBe("");
+    });
+  });
+
+  describe("xorCipher", () => {
+    it("encrypts and decrypts with a repeating key", () => {
+      const encrypted = xorCipher("hello", "key");
+      expect(encrypted).toBe("\x03\x00\x15\x07\n");
+      expect(xorCipher(encrypted, "key")).toBe("hello");
+      expect(xorCipher("hello", "A")).toBe(")$--.");
+    });
+
+    it("replaces non-printable characters with the provided glyph", () => {
+      expect(xorCipher("hello", "key", "?")).toBe("?????");
+      expect(xorCipher("hello", "key", "\uFFFD")).toBe(
+        "\uFFFD\uFFFD\uFFFD\uFFFD\uFFFD",
+      );
+      expect(xorCipher("hello", "A")).toBe(")$--.");
+    });
+
+    it("handles empty input and empty keys", () => {
+      expect(xorCipher("", "key")).toBe("");
+      expect(xorCipher("hello", "")).toBe("hello");
+      expect(xorCipher("hello", "", "?")).toBe("hello");
+    });
+
+    it("handles non-ASCII input", () => {
+      const encrypted = xorCipher("é", "A");
+      expect(xorCipher(encrypted, "A")).toBe("é");
+      expect(xorCipher("é", "A", "?")).toBe("?");
     });
   });
 });
