@@ -175,3 +175,76 @@ export function autokeyDecrypt(text: string, key: string): string {
 
   return result.join("");
 }
+
+function gcd(a: number, b: number): number {
+  while (b !== 0) {
+    [a, b] = [b, a % b];
+  }
+  return Math.abs(a);
+}
+
+/** Returns true when `a` is a valid Affine cipher multiplier (coprime with 26). */
+export function isValidAffineKey(a: number): boolean {
+  return Number.isInteger(a) && a >= 1 && a <= 25 && gcd(a, ALPHA_LENGTH) === 1;
+}
+
+/** Returns the modular multiplicative inverse of `a` modulo `m`. */
+export function modInverse(a: number, m: number): number {
+  if (!Number.isInteger(a) || !Number.isInteger(m) || m <= 0) {
+    throw new Error("Expected integer a and positive integer m");
+  }
+  let oldR = ((a % m) + m) % m;
+  let r = m;
+  let oldS = 1;
+  let s = 0;
+  while (r !== 0) {
+    const q = Math.floor(oldR / r);
+    [oldR, r] = [r, oldR - q * r];
+    [oldS, s] = [s, oldS - q * s];
+  }
+  if (oldR !== 1) {
+    throw new Error(`${a} has no multiplicative inverse modulo ${m}`);
+  }
+  return ((oldS % m) + m) % m;
+}
+
+function mapAffine(text: string, transform: (x: number) => number): string {
+  const result: string[] = [];
+  for (const ch of text) {
+    const code = ch.charCodeAt(0);
+    let base: number;
+    if (isLowerAlpha(code)) {
+      base = LOWER_A;
+    } else if (isUpperAlpha(code)) {
+      base = UPPER_A;
+    } else {
+      result.push(ch);
+      continue;
+    }
+    const x = code - base;
+    result.push(String.fromCharCode(base + transform(x)));
+  }
+  return result.join("");
+}
+
+/** Encrypts text using the Affine cipher: E(x) = (a*x + b) mod 26. */
+export function affineEncrypt(text: string, a: number, b: number): string {
+  if (!isValidAffineKey(a)) {
+    throw new Error(`Invalid affine key: ${a} is not coprime with 26`);
+  }
+  const offset = ((b % ALPHA_LENGTH) + ALPHA_LENGTH) % ALPHA_LENGTH;
+  return mapAffine(text, (x) => (a * x + offset) % ALPHA_LENGTH);
+}
+
+/** Decrypts text using the Affine cipher: D(x) = a^-1*(x - b) mod 26. */
+export function affineDecrypt(text: string, a: number, b: number): string {
+  if (!isValidAffineKey(a)) {
+    throw new Error(`Invalid affine key: ${a} is not coprime with 26`);
+  }
+  const inverse = modInverse(a, ALPHA_LENGTH);
+  const offset = ((b % ALPHA_LENGTH) + ALPHA_LENGTH) % ALPHA_LENGTH;
+  return mapAffine(
+    text,
+    (x) => (inverse * (x - offset + ALPHA_LENGTH)) % ALPHA_LENGTH,
+  );
+}
