@@ -26,7 +26,7 @@ import {
 
 ## `puzzle-lib/cipher`
 
-Caesar, Vigenère, and Autokey cipher operations.
+Caesar, Vigenère, Autokey, and XOR cipher operations.
 
 ```ts
 import {
@@ -38,19 +38,21 @@ import {
   rotateLetter,
   vigenereDecrypt,
   vigenereEncrypt,
+  xorCipher,
 } from "puzzle-lib/cipher";
 ```
 
-| Export                        | Type     | Description                              |
-| ----------------------------- | -------- | ---------------------------------------- |
-| `caesarRotate(text, shift)`   | Function | Apply a Caesar cipher shift to text      |
-| `caesarRotations(text)`       | Function | Return all 26 Caesar rotations           |
-| `rotateLetter(letter, shift)` | Function | Rotate a single letter by a shift amount |
-| `vigenereEncrypt(text, key)`  | Function | Encrypt text using the Vigenère cipher   |
-| `vigenereDecrypt(text, key)`  | Function | Decrypt text using the Vigenère cipher   |
-| `autokeyEncrypt(text, key)`   | Function | Encrypt text using the Autokey cipher    |
-| `autokeyDecrypt(text, key)`   | Function | Decrypt text using the Autokey cipher    |
-| `isAlpha(char)`               | Function | Check if a character is alphabetic       |
+| Export                         | Type     | Description                                                                             |
+| ------------------------------ | -------- | --------------------------------------------------------------------------------------- |
+| `caesarRotate(text, shift)`    | Function | Apply a Caesar cipher shift to text                                                     |
+| `caesarRotations(text)`        | Function | Return all 26 Caesar rotations                                                          |
+| `rotateLetter(letter, shift)`  | Function | Rotate a single letter by a shift amount                                                |
+| `vigenereEncrypt(text, key)`   | Function | Encrypt text using the Vigenère cipher                                                  |
+| `vigenereDecrypt(text, key)`   | Function | Decrypt text using the Vigenère cipher                                                  |
+| `autokeyEncrypt(text, key)`    | Function | Encrypt text using the Autokey cipher                                                   |
+| `autokeyDecrypt(text, key)`    | Function | Decrypt text using the Autokey cipher                                                   |
+| `isAlpha(char)`                | Function | Check if a character is alphabetic                                                      |
+| `xorCipher(text, key, glyph?)` | Function | Encrypt/decrypt with repeating-key XOR; replace non-printable ASCII with optional glyph |
 
 ## `puzzle-lib/common`
 
