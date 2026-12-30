@@ -182,12 +182,19 @@ import { getNavalFlag, NAVAL_FLAGS } from "puzzle-lib/naval-flags";
 
 ## `puzzle-lib/ngrams`
 
-English letter n-gram scoring functions. Data is derived from the Google
+English letter n-gram scoring and frequency analysis functions. Data is derived from the Google
 Web Trillion Word Corpus (via Peter Norvig's analysis). Uses unigram,
 bigram, and trigram frequency tables internally.
 
 ```ts
-import { scoreText, scoreNextLetter } from "puzzle-lib/ngrams";
+import {
+  countNgrams,
+  ngramFrequencies,
+  logProbToPercent,
+  ENGLISH_LETTER_FREQ,
+  scoreText,
+  scoreNextLetter,
+} from "puzzle-lib/ngrams";
 
 // Score how "English-like" a string is (higher = more English-like)
 scoreText("hello"); // higher score (more English-like)
@@ -203,6 +210,10 @@ scoreNextLetter("", "e"); // unigram score for "e"
 | ---------------------------------- | -------- | -------------------------------------------------------------------------------------------- |
 | `scoreText(text)`                  | Function | Score a string by English n-gram likelihood. Non-letter characters are skipped.              |
 | `scoreNextLetter(context, letter)` | Function | Score a letter given preceding context (uses trigram/bigram/unigram based on context length) |
+| `countNgrams(text, n)`             | Function | Count overlapping letter n-grams (n=1/2/3)                                                   |
+| `ngramFrequencies(text, n)`        | Function | N-gram frequencies as percentages                                                            |
+| `logProbToPercent(logProb)`        | Function | Convert log10 probability to percentage                                                      |
+| `ENGLISH_LETTER_FREQ`              | Record   | English unigram frequencies in percent                                                       |
 
 ## `puzzle-lib/phone`
 

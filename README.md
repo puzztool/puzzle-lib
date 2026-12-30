@@ -84,7 +84,7 @@ const result = solveProvable(decoded, decoded.givens);
 | Morse       | `puzzle-lib/morse`       | Morse code encoding/decoding                              |
 | NATO        | `puzzle-lib/nato`        | NATO phonetic alphabet lookup                             |
 | Naval Flags | `puzzle-lib/naval-flags` | International naval signal flags                          |
-| Ngrams      | `puzzle-lib/ngrams`      | English letter n-gram scoring functions                   |
+| Ngrams      | `puzzle-lib/ngrams`      | English n-gram scoring and frequency analysis             |
 | Phone       | `puzzle-lib/phone`       | Phone keypad to text conversion with n-gram ranking       |
 | Pigpen      | `puzzle-lib/pigpen`      | Pigpen cipher encoding/decoding                           |
 | Resistor    | `puzzle-lib/resistor`    | Resistor color code calculator                            |
