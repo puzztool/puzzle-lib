@@ -26,7 +26,7 @@ import {
 
 ## `puzzle-lib/cipher`
 
-Caesar, Vigenère, and Autokey cipher operations.
+Caesar, Vigenère, Autokey, and substitution cipher operations.
 
 ```ts
 import {
@@ -35,22 +35,26 @@ import {
   caesarRotate,
   caesarRotations,
   isAlpha,
+  parseSubstitutionTable,
   rotateLetter,
+  substitutionApply,
   vigenereDecrypt,
   vigenereEncrypt,
 } from "puzzle-lib/cipher";
 ```
 
-| Export                        | Type     | Description                              |
-| ----------------------------- | -------- | ---------------------------------------- |
-| `caesarRotate(text, shift)`   | Function | Apply a Caesar cipher shift to text      |
-| `caesarRotations(text)`       | Function | Return all 26 Caesar rotations           |
-| `rotateLetter(letter, shift)` | Function | Rotate a single letter by a shift amount |
-| `vigenereEncrypt(text, key)`  | Function | Encrypt text using the Vigenère cipher   |
-| `vigenereDecrypt(text, key)`  | Function | Decrypt text using the Vigenère cipher   |
-| `autokeyEncrypt(text, key)`   | Function | Encrypt text using the Autokey cipher    |
-| `autokeyDecrypt(text, key)`   | Function | Decrypt text using the Autokey cipher    |
-| `isAlpha(char)`               | Function | Check if a character is alphabetic       |
+| Export                           | Type     | Description                                     |
+| -------------------------------- | -------- | ----------------------------------------------- |
+| `caesarRotate(text, shift)`      | Function | Apply a Caesar cipher shift to text             |
+| `caesarRotations(text)`          | Function | Return all 26 Caesar rotations                  |
+| `rotateLetter(letter, shift)`    | Function | Rotate a single letter by a shift amount        |
+| `vigenereEncrypt(text, key)`     | Function | Encrypt text using the Vigenère cipher          |
+| `vigenereDecrypt(text, key)`     | Function | Decrypt text using the Vigenère cipher          |
+| `autokeyEncrypt(text, key)`      | Function | Encrypt text using the Autokey cipher           |
+| `autokeyDecrypt(text, key)`      | Function | Decrypt text using the Autokey cipher           |
+| `isAlpha(char)`                  | Function | Check if a character is alphabetic              |
+| `substitutionApply(text, table)` | Function | Apply a ciphertext→plaintext substitution table |
+| `parseSubstitutionTable(input)`  | Function | Parse bulk table entries like `A=X B=Q`         |
 
 ## `puzzle-lib/common`
 

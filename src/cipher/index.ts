@@ -8,3 +8,9 @@ export {
   vigenereDecrypt,
   vigenereEncrypt,
 } from "./cipher.js";
+
+export {
+  parseSubstitutionTable,
+  substitutionApply,
+  type SubstitutionTable,
+} from "./substitution.js";
