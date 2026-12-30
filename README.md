@@ -73,6 +73,13 @@ const hint = getNextMove(decoded, decoded.givens);
 const result = solveProvable(decoded, decoded.givens);
 ```
 
+```ts
+import { parseMatrix, rotateMatrix90, formatMatrix } from "puzzle-lib/matrix";
+
+// Rotate a text grid clockwise
+formatMatrix(rotateMatrix90(parseMatrix("abc\ndef"))); // 'da\neb\nfc'
+```
+
 ## Modules
 
 | Module      | Import path              | Description                                               |
@@ -81,6 +88,7 @@ const result = solveProvable(decoded, decoded.givens);
 | Cipher      | `puzzle-lib/cipher`      | Caesar, Vigenère, and Autokey ciphers                     |
 | Common      | `puzzle-lib/common`      | Shared types (`EncodingCategory`, `CharacterImage`, etc.) |
 | Conversion  | `puzzle-lib/conversion`  | Character encoding conversion and ASCII/ordinal tables    |
+| Matrix      | `puzzle-lib/matrix`      | Grid rotation, transpose, mirroring, and text conversion  |
 | Morse       | `puzzle-lib/morse`       | Morse code encoding/decoding                              |
 | NATO        | `puzzle-lib/nato`        | NATO phonetic alphabet lookup                             |
 | Naval Flags | `puzzle-lib/naval-flags` | International naval signal flags                          |
