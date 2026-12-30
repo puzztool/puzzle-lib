@@ -8,6 +8,9 @@ import {
   autokeyDecrypt,
   rotateLetter,
   isAlpha,
+  playfairEncrypt,
+  playfairDecrypt,
+  buildPlayfairGrid,
 } from "../src/cipher/index.js";
 
 describe("Cipher", () => {
@@ -159,6 +162,86 @@ describe("Cipher", () => {
 
       expect(autokeyEncrypt("", "QUEENLY")).toBe("");
       expect(autokeyDecrypt("", "QUEENLY")).toBe("");
+    });
+  });
+  describe("buildPlayfairGrid", () => {
+    it("builds the 5x5 grid from the keyword", () => {
+      expect(buildPlayfairGrid("playfair example")).toEqual([
+        ["P", "L", "A", "Y", "F"],
+        ["I", "R", "E", "X", "M"],
+        ["B", "C", "D", "G", "H"],
+        ["K", "N", "O", "Q", "S"],
+        ["T", "U", "V", "W", "Z"],
+      ]);
+    });
+
+    it("deduplicates keyword letters and folds J into I", () => {
+      expect(buildPlayfairGrid("aabbcc")).toEqual(buildPlayfairGrid("abc"));
+      const grid = buildPlayfairGrid("jump");
+      expect(grid.flat()).not.toContain("J");
+      expect(grid.flat()).toContain("I");
+      expect(grid[0].slice(0, 4)).toEqual(["I", "U", "M", "P"]);
+    });
+
+    it("works with an empty keyword", () => {
+      const grid = buildPlayfairGrid("");
+      expect(grid).toHaveLength(5);
+      expect(grid.flat()).toHaveLength(25);
+      expect(grid[0]).toEqual(["A", "B", "C", "D", "E"]);
+      expect(grid[4]).toEqual(["V", "W", "X", "Y", "Z"]);
+    });
+  });
+
+  describe("playfairEncrypt / playfairDecrypt", () => {
+    const KEY = "playfair example";
+
+    it("encrypt - Basic tests", () => {
+      expect(playfairEncrypt("Hide the gold in the tree stump", KEY)).toBe(
+        "BMODZBXDNABEKUDMUIXMMOUVIF",
+      );
+      expect(playfairEncrypt("instruments", "monarchy")).toBe("GATLMZCLRQXA");
+    });
+
+    it("decrypt - Basic tests", () => {
+      expect(playfairDecrypt("BMODZBXDNABEKUDMUIXMMOUVIF", KEY)).toBe(
+        "HIDETHEGOLDINTHETREXESTUMP",
+      );
+      expect(playfairDecrypt("GATLMZCLRQXA", "monarchy")).toBe("INSTRUMENTSX");
+    });
+
+    it("treats J as I and drops non-letters", () => {
+      expect(playfairEncrypt("Jumps, 123!", "monarchy")).toBe(
+        playfairEncrypt("IUMPS", "monarchy"),
+      );
+      expect(playfairEncrypt("a b", "key")).toBe(playfairEncrypt("ab", "key"));
+    });
+
+    it("inserts the filler between doubled letters and pads an odd tail", () => {
+      // "AAB" becomes the digraphs AQ and AB, exactly as "AQAB" does.
+      expect(playfairEncrypt("AAB", "key", "Q")).toBe(
+        playfairEncrypt("AQAB", "key", "Q"),
+      );
+      // A trailing odd letter is padded with the filler, as if it were typed.
+      expect(playfairEncrypt("A", KEY)).toBe(playfairEncrypt("AX", KEY));
+    });
+
+    it("encrypt/decrypt - Round trips letters with fillers kept", () => {
+      const plain = "THEQUICKBROWNFOXJUMPEDOVERTHELAZYDOG";
+      const cipher = playfairEncrypt(plain, KEY);
+      expect(playfairDecrypt(cipher, KEY)).toBe(
+        "THEQUICKBROWNFOXIUMPEDOVERTHELAZYDOG",
+      );
+    });
+
+    it("encrypt/decrypt - Empty", () => {
+      expect(playfairEncrypt("", KEY)).toBe("");
+      expect(playfairDecrypt("", KEY)).toBe("");
+    });
+
+    it("rejects an invalid filler", () => {
+      expect(() => playfairEncrypt("abc", KEY, "XY")).toThrow();
+      expect(() => playfairEncrypt("abc", KEY, "1")).toThrow();
+      expect(() => playfairEncrypt("abc", KEY, "J")).toThrow();
     });
   });
 });

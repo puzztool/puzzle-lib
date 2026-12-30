@@ -26,7 +26,7 @@ import {
 
 ## `puzzle-lib/cipher`
 
-Caesar, Vigenère, and Autokey cipher operations.
+Caesar, Vigenère, Autokey, and Playfair cipher operations.
 
 ```ts
 import {
@@ -35,22 +35,28 @@ import {
   caesarRotate,
   caesarRotations,
   isAlpha,
+  buildPlayfairGrid,
+  playfairDecrypt,
+  playfairEncrypt,
   rotateLetter,
   vigenereDecrypt,
   vigenereEncrypt,
 } from "puzzle-lib/cipher";
 ```
 
-| Export                        | Type     | Description                              |
-| ----------------------------- | -------- | ---------------------------------------- |
-| `caesarRotate(text, shift)`   | Function | Apply a Caesar cipher shift to text      |
-| `caesarRotations(text)`       | Function | Return all 26 Caesar rotations           |
-| `rotateLetter(letter, shift)` | Function | Rotate a single letter by a shift amount |
-| `vigenereEncrypt(text, key)`  | Function | Encrypt text using the Vigenère cipher   |
-| `vigenereDecrypt(text, key)`  | Function | Decrypt text using the Vigenère cipher   |
-| `autokeyEncrypt(text, key)`   | Function | Encrypt text using the Autokey cipher    |
-| `autokeyDecrypt(text, key)`   | Function | Decrypt text using the Autokey cipher    |
-| `isAlpha(char)`               | Function | Check if a character is alphabetic       |
+| Export                                | Type     | Description                              |
+| ------------------------------------- | -------- | ---------------------------------------- |
+| `caesarRotate(text, shift)`           | Function | Apply a Caesar cipher shift to text      |
+| `caesarRotations(text)`               | Function | Return all 26 Caesar rotations           |
+| `rotateLetter(letter, shift)`         | Function | Rotate a single letter by a shift amount |
+| `vigenereEncrypt(text, key)`          | Function | Encrypt text using the Vigenère cipher   |
+| `vigenereDecrypt(text, key)`          | Function | Decrypt text using the Vigenère cipher   |
+| `autokeyEncrypt(text, key)`           | Function | Encrypt text using the Autokey cipher    |
+| `autokeyDecrypt(text, key)`           | Function | Decrypt text using the Autokey cipher    |
+| `isAlpha(char)`                       | Function | Check if a character is alphabetic       |
+| `playfairEncrypt(text, key, filler?)` | Function | Encrypt text using the Playfair cipher   |
+| `playfairDecrypt(text, key)`          | Function | Decrypt text using the Playfair cipher   |
+| `buildPlayfairGrid(keyword)`          | Function | Build the 5x5 Playfair key square        |
 
 ## `puzzle-lib/common`
 

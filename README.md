@@ -42,6 +42,23 @@ vigenereEncrypt("hello", "key"); // 'rijvs'
 ```
 
 ```ts
+import {
+  buildPlayfairGrid,
+  playfairDecrypt,
+  playfairEncrypt,
+} from "puzzle-lib/cipher";
+
+// Playfair encrypt and decrypt with a key square
+playfairEncrypt("Hide the gold in the tree stump", "playfair example");
+// 'BMODZBXDNABEKUDMUIXMMOUVIF'
+playfairDecrypt("BMODZBXDNABEKUDMUIXMMOUVIF", "playfair example");
+// 'HIDETHEGOLDINTHETREXESTUMP'
+
+// The 5x5 key square as rows of letters
+buildPlayfairGrid("playfair example")[0]; // ['P', 'L', 'A', 'Y', 'F']
+```
+
+```ts
 import { decodeMorse } from "puzzle-lib/morse";
 
 // Decode morse code
@@ -78,7 +95,7 @@ const result = solveProvable(decoded, decoded.givens);
 | Module      | Import path              | Description                                               |
 | ----------- | ------------------------ | --------------------------------------------------------- |
 | Braille     | `puzzle-lib/braille`     | Braille encoding/decoding                                 |
-| Cipher      | `puzzle-lib/cipher`      | Caesar, Vigenère, and Autokey ciphers                     |
+| Cipher      | `puzzle-lib/cipher`      | Caesar, Vigenère, Autokey, and Playfair ciphers           |
 | Common      | `puzzle-lib/common`      | Shared types (`EncodingCategory`, `CharacterImage`, etc.) |
 | Conversion  | `puzzle-lib/conversion`  | Character encoding conversion and ASCII/ordinal tables    |
 | Morse       | `puzzle-lib/morse`       | Morse code encoding/decoding                              |
