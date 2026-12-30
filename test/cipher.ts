@@ -1,5 +1,9 @@
 import { describe, it, expect } from "vitest";
 import {
+  affineDecrypt,
+  affineEncrypt,
+  isValidAffineKey,
+  modInverse,
   caesarRotate,
   caesarRotations,
   vigenereEncrypt,
@@ -159,6 +163,49 @@ describe("Cipher", () => {
 
       expect(autokeyEncrypt("", "QUEENLY")).toBe("");
       expect(autokeyDecrypt("", "QUEENLY")).toBe("");
+    });
+  });
+
+  describe("affineEncrypt / affineDecrypt", () => {
+    it("encrypts and decrypts known vectors", () => {
+      expect(affineEncrypt("AFFINECIPHER", 5, 8)).toBe("IHHWVCSWFRCP");
+      expect(affineDecrypt("IHHWVCSWFRCP", 5, 8)).toBe("AFFINECIPHER");
+    });
+
+    it("preserves case and non-alpha characters", () => {
+      const text = "Attack at dawn!";
+      const encrypted = affineEncrypt(text, 5, 8);
+      expect(affineDecrypt(encrypted, 5, 8)).toBe(text);
+      expect(affineEncrypt("a", 1, 3)).toBe("d");
+      expect(affineEncrypt("a-b", 1, 1)).toBe("b-c");
+    });
+
+    it("matches Caesar when a = 1", () => {
+      for (const shift of [-26, -1, 0, 1, 13, 25, 27]) {
+        expect(affineEncrypt("hello WORLD", 1, shift)).toBe(
+          caesarRotate("hello WORLD", shift),
+        );
+        expect(affineDecrypt("hello WORLD", 1, shift)).toBe(
+          caesarRotate("hello WORLD", -shift),
+        );
+      }
+    });
+
+    it("rejects invalid keys", () => {
+      for (const a of [0, 2, 4, 6, 8, 10, 12, 13, 14, 26]) {
+        expect(isValidAffineKey(a)).toBe(false);
+        expect(() => affineEncrypt("abc", a, 1)).toThrow();
+        expect(() => affineDecrypt("abc", a, 1)).toThrow();
+      }
+      for (const a of [1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25]) {
+        expect(isValidAffineKey(a)).toBe(true);
+      }
+    });
+
+    it("computes modular inverses", () => {
+      expect(modInverse(5, 26)).toBe(21);
+      expect(modInverse(21, 26)).toBe(5);
+      expect(() => modInverse(2, 26)).toThrow();
     });
   });
 });

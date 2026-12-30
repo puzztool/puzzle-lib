@@ -26,31 +26,39 @@ import {
 
 ## `puzzle-lib/cipher`
 
-Caesar, Vigenère, and Autokey cipher operations.
+Caesar, Vigenère, Autokey, and Affine cipher operations.
 
 ```ts
 import {
+  affineDecrypt,
+  affineEncrypt,
   autokeyDecrypt,
   autokeyEncrypt,
   caesarRotate,
   caesarRotations,
   isAlpha,
+  isValidAffineKey,
+  modInverse,
   rotateLetter,
   vigenereDecrypt,
   vigenereEncrypt,
 } from "puzzle-lib/cipher";
 ```
 
-| Export                        | Type     | Description                              |
-| ----------------------------- | -------- | ---------------------------------------- |
-| `caesarRotate(text, shift)`   | Function | Apply a Caesar cipher shift to text      |
-| `caesarRotations(text)`       | Function | Return all 26 Caesar rotations           |
-| `rotateLetter(letter, shift)` | Function | Rotate a single letter by a shift amount |
-| `vigenereEncrypt(text, key)`  | Function | Encrypt text using the Vigenère cipher   |
-| `vigenereDecrypt(text, key)`  | Function | Decrypt text using the Vigenère cipher   |
-| `autokeyEncrypt(text, key)`   | Function | Encrypt text using the Autokey cipher    |
-| `autokeyDecrypt(text, key)`   | Function | Decrypt text using the Autokey cipher    |
-| `isAlpha(char)`               | Function | Check if a character is alphabetic       |
+| Export                        | Type     | Description                                             |
+| ----------------------------- | -------- | ------------------------------------------------------- |
+| `caesarRotate(text, shift)`   | Function | Apply a Caesar cipher shift to text                     |
+| `caesarRotations(text)`       | Function | Return all 26 Caesar rotations                          |
+| `rotateLetter(letter, shift)` | Function | Rotate a single letter by a shift amount                |
+| `vigenereEncrypt(text, key)`  | Function | Encrypt text using the Vigenère cipher                  |
+| `vigenereDecrypt(text, key)`  | Function | Decrypt text using the Vigenère cipher                  |
+| `autokeyEncrypt(text, key)`   | Function | Encrypt text using the Autokey cipher                   |
+| `autokeyDecrypt(text, key)`   | Function | Decrypt text using the Autokey cipher                   |
+| `isAlpha(char)`               | Function | Check if a character is alphabetic                      |
+| `affineEncrypt(text, a, b)`   | Function | Encrypt with the Affine cipher `E(x) = (ax + b) mod 26` |
+| `affineDecrypt(text, a, b)`   | Function | Decrypt with the Affine cipher                          |
+| `isValidAffineKey(a)`         | Function | Check that `a` is coprime with 26                       |
+| `modInverse(a, m)`            | Function | Compute modular multiplicative inverse                  |
 
 ## `puzzle-lib/common`
 
