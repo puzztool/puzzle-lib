@@ -113,6 +113,38 @@ import {
 | `sigFigFloor(value, figures)`      | Function | Floor to significant figures                                        |
 | `sigFigRound(value, figures)`      | Function | Round to significant figures                                        |
 
+## `puzzle-lib/matrix`
+
+Pure matrix transformation utilities for transposition ciphers and grid puzzles.
+
+```ts
+import {
+  formatMatrix,
+  mirrorMatrixH,
+  mirrorMatrixV,
+  parseMatrix,
+  rotateMatrix90,
+  rotateMatrix180,
+  rotateMatrix270,
+  transposeMatrix,
+} from "puzzle-lib/matrix";
+
+const grid = parseMatrix("ab\ncd");
+rotateMatrix90(grid); // [["c","a"],["d","b"]]
+formatMatrix(rotateMatrix180(grid)); // "dc\nba"
+```
+
+| Export                  | Type     | Description                                  |
+| ----------------------- | -------- | -------------------------------------------- |
+| `rotateMatrix90(grid)`  | Function | Rotate clockwise 90 degrees                  |
+| `rotateMatrix180(grid)` | Function | Rotate 180 degrees                           |
+| `rotateMatrix270(grid)` | Function | Rotate clockwise 270 degrees                 |
+| `transposeMatrix(grid)` | Function | Swap rows and columns                        |
+| `mirrorMatrixH(grid)`   | Function | Flip horizontally                            |
+| `mirrorMatrixV(grid)`   | Function | Flip vertically                              |
+| `parseMatrix(text)`     | Function | Parse multiline text into a character matrix |
+| `formatMatrix(grid)`    | Function | Format a matrix back into multiline text     |
+
 ## `puzzle-lib/morse`
 
 Morse code encoding, decoding, and manipulation.

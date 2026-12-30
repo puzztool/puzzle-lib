@@ -20,6 +20,10 @@
       "types": "./build/src/conversion/index.d.ts",
       "default": "./build/src/conversion/index.js"
     },
+    "./matrix": {
+      "types": "./build/src/matrix/index.d.ts",
+      "default": "./build/src/matrix/index.js"
+    },
     "./morse": {
       "types": "./build/src/morse/index.d.ts",
       "default": "./build/src/morse/index.js"
