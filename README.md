@@ -21,7 +21,11 @@ puzzle-lib uses [subpath exports](https://nodejs.org/api/packages.html#subpath-e
 so you import from the specific module you need:
 
 ```ts
-import { caesarRotations, vigenereEncrypt } from "puzzle-lib/cipher";
+import {
+  caesarRotations,
+  playfairEncrypt,
+  vigenereEncrypt,
+} from "puzzle-lib/cipher";
 import { decodeMorse } from "puzzle-lib/morse";
 import { convertString } from "puzzle-lib/conversion";
 ```
@@ -39,6 +43,9 @@ caesarRotations("hello");
 
 // Vigenère encrypt
 vigenereEncrypt("hello", "key"); // 'rijvs'
+
+// Playfair cipher
+playfairEncrypt("instruments", "MONARCHY"); // 'GATLMZCLRQXA'
 ```
 
 ```ts
@@ -78,7 +85,7 @@ const result = solveProvable(decoded, decoded.givens);
 | Module      | Import path              | Description                                               |
 | ----------- | ------------------------ | --------------------------------------------------------- |
 | Braille     | `puzzle-lib/braille`     | Braille encoding/decoding                                 |
-| Cipher      | `puzzle-lib/cipher`      | Caesar, Vigenère, and Autokey ciphers                     |
+| Cipher      | `puzzle-lib/cipher`      | Caesar, Vigenère, Autokey, and Playfair ciphers           |
 | Common      | `puzzle-lib/common`      | Shared types (`EncodingCategory`, `CharacterImage`, etc.) |
 | Conversion  | `puzzle-lib/conversion`  | Character encoding conversion and ASCII/ordinal tables    |
 | Morse       | `puzzle-lib/morse`       | Morse code encoding/decoding                              |

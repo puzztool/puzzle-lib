@@ -1,5 +1,8 @@
 import { describe, it, expect } from "vitest";
 import {
+  buildPlayfairGrid,
+  playfairDecrypt,
+  playfairEncrypt,
   caesarRotate,
   caesarRotations,
   vigenereEncrypt,
@@ -159,6 +162,43 @@ describe("Cipher", () => {
 
       expect(autokeyEncrypt("", "QUEENLY")).toBe("");
       expect(autokeyDecrypt("", "QUEENLY")).toBe("");
+    });
+  });
+  describe("Playfair cipher", () => {
+    it("builds the 5x5 grid from a keyword, merging I/J", () => {
+      expect(buildPlayfairGrid("PLAYFAIR EXAMPLE")).toEqual([
+        ["P", "L", "A", "Y", "F"],
+        ["I", "R", "E", "X", "M"],
+        ["B", "C", "D", "G", "H"],
+        ["K", "N", "O", "Q", "S"],
+        ["T", "U", "V", "W", "Z"],
+      ]);
+      expect(buildPlayfairGrid("j")).toEqual([
+        ["I", "A", "B", "C", "D"],
+        ["E", "F", "G", "H", "K"],
+        ["L", "M", "N", "O", "P"],
+        ["Q", "R", "S", "T", "U"],
+        ["V", "W", "X", "Y", "Z"],
+      ]);
+    });
+
+    it("encrypts and decrypts known vectors", () => {
+      expect(playfairEncrypt("instruments", "MONARCHY")).toBe("GATLMZCLRQXA");
+      expect(playfairDecrypt("GATLMZCLRQXA", "MONARCHY")).toBe("INSTRUMENTSX");
+      expect(
+        playfairEncrypt("Hide the gold in the tree stump", "PLAYFAIR EXAMPLE"),
+      ).toBe("BMODZBXDNABEKUDMUIXMMOUVIF");
+    });
+
+    it("handles repeated letters, padding, and non-alpha characters", () => {
+      expect(playfairEncrypt("balloon", "MONARCHY")).toBe("IBSUPMNA");
+      expect(playfairDecrypt("IBSUPMNA", "MONARCHY")).toBe("BALXLOON");
+      expect(playfairEncrypt("a b!", "MONARCHY")).toBe("BI");
+      expect(playfairEncrypt("", "MONARCHY")).toBe("");
+    });
+
+    it("rejects odd-length ciphertext", () => {
+      expect(() => playfairDecrypt("ABC", "MONARCHY")).toThrow();
     });
   });
 });

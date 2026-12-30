@@ -26,15 +26,18 @@ import {
 
 ## `puzzle-lib/cipher`
 
-Caesar, Vigenère, and Autokey cipher operations.
+Caesar, Vigenère, Autokey, and Playfair cipher operations.
 
 ```ts
 import {
   autokeyDecrypt,
   autokeyEncrypt,
+  buildPlayfairGrid,
   caesarRotate,
   caesarRotations,
   isAlpha,
+  playfairDecrypt,
+  playfairEncrypt,
   rotateLetter,
   vigenereDecrypt,
   vigenereEncrypt,
@@ -51,6 +54,9 @@ import {
 | `autokeyEncrypt(text, key)`   | Function | Encrypt text using the Autokey cipher    |
 | `autokeyDecrypt(text, key)`   | Function | Decrypt text using the Autokey cipher    |
 | `isAlpha(char)`               | Function | Check if a character is alphabetic       |
+| `buildPlayfairGrid(keyword)`  | Function | Build the 5x5 Playfair grid              |
+| `playfairEncrypt(text, word)` | Function | Encrypt text using the Playfair cipher   |
+| `playfairDecrypt(text, word)` | Function | Decrypt text using the Playfair cipher   |
 
 ## `puzzle-lib/common`
 
