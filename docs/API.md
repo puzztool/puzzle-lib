@@ -113,6 +113,46 @@ import {
 | `sigFigFloor(value, figures)`      | Function | Floor to significant figures                                        |
 | `sigFigRound(value, figures)`      | Function | Round to significant figures                                        |
 
+## `puzzle-lib/matrix`
+
+Matrix helpers for transforming rectangular text grids without mutating input.
+Every transformation returns a new array with independent rows. Ragged grids
+are rejected with `RangeError` instead of silently dropping cells. Empty
+grids are supported. A zero-width matrix transposes to an empty grid.
+
+```ts
+import {
+  formatMatrix,
+  mirrorMatrixH,
+  mirrorMatrixV,
+  parseMatrix,
+  rotateMatrix90,
+  rotateMatrix180,
+  rotateMatrix270,
+  transposeMatrix,
+  type Matrix,
+} from "puzzle-lib/matrix";
+
+const grid: Matrix = parseMatrix("abc\ndef");
+formatMatrix(rotateMatrix90(grid)); // 'da\neb\nfc'
+```
+
+| Export                                      | Description                                       |
+| ------------------------------------------- | ------------------------------------------------- |
+| `rotateMatrix90(grid: Matrix): string[][]`  | Rotate 90° clockwise                              |
+| `rotateMatrix180(grid: Matrix): string[][]` | Rotate 180°                                       |
+| `rotateMatrix270(grid: Matrix): string[][]` | Rotate 90° counterclockwise                       |
+| `transposeMatrix(grid: Matrix): string[][]` | Swap rows with columns                            |
+| `mirrorMatrixH(grid: Matrix): string[][]`   | Reverse cells horizontally                        |
+| `mirrorMatrixV(grid: Matrix): string[][]`   | Reverse rows vertically                           |
+| `parseMatrix(text: string): string[][]`     | Convert text to rows and Unicode code-point cells |
+| `formatMatrix(grid: Matrix): string`        | Join cells and rows into multiline text           |
+
+The parsing helper preserves spaces, blank lines, and trailing newlines. It
+accepts LF, CRLF, and CR line endings; the formatting helper emits LF. Parsing
+and formatting can represent ragged text, but a geometric transformation
+requires rows of equal lengths.
+
 ## `puzzle-lib/morse`
 
 Morse code encoding, decoding, and manipulation.
