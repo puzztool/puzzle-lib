@@ -52,6 +52,23 @@ import {
 | `autokeyDecrypt(text, key)`   | Function | Decrypt text using the Autokey cipher    |
 | `isAlpha(char)`               | Function | Check if a character is alphabetic       |
 
+## `puzzle-lib/color`
+
+Additive and subtractive color mixing for the primary and secondary color set.
+
+```ts
+import { mixColorsAdditive, mixColorsSubtractive } from "puzzle-lib/color";
+
+mixColorsAdditive(["Red", "Green"]); // Yellow
+mixColorsSubtractive(["Magenta", "Yellow"]); // Red
+```
+
+| Export                         | Type     | Description                                     |
+| ------------------------------ | -------- | ----------------------------------------------- |
+| `mixColorsAdditive(colors)`    | Function | Combine colors as light (RGB OR)                |
+| `mixColorsSubtractive(colors)` | Function | Combine colors as paint (RGB AND)               |
+| `NAMED_COLORS`                 | Record   | Named primary/secondary colors with hex and RGB |
+
 ## `puzzle-lib/common`
 
 Shared types used across multiple modules.
