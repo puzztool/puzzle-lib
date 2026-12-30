@@ -8,6 +8,8 @@ import {
   autokeyDecrypt,
   rotateLetter,
   isAlpha,
+  parseSubstitutionTable,
+  substitutionApply,
 } from "../src/cipher/index.js";
 
 describe("Cipher", () => {
@@ -159,6 +161,40 @@ describe("Cipher", () => {
 
       expect(autokeyEncrypt("", "QUEENLY")).toBe("");
       expect(autokeyDecrypt("", "QUEENLY")).toBe("");
+    });
+  });
+
+  describe("substitution cipher helpers", () => {
+    it("parses bulk substitution tables", () => {
+      expect(parseSubstitutionTable("A=X B=Q C=M")).toEqual({
+        A: "X",
+        B: "Q",
+        C: "M",
+      });
+      expect(parseSubstitutionTable("  a=x\n b=q ")).toEqual({
+        A: "X",
+        B: "Q",
+      });
+      expect(parseSubstitutionTable("")).toEqual({});
+    });
+
+    it("rejects malformed substitution entries", () => {
+      expect(() => parseSubstitutionTable("AB=X")).toThrow();
+      expect(() => parseSubstitutionTable("A=12")).toThrow();
+      expect(() => parseSubstitutionTable("A=X,B=Q")).toThrow();
+    });
+
+    it("applies a substitution table preserving case and non-alpha characters", () => {
+      const table = { A: "B", B: "C", C: "A" };
+      expect(substitutionApply("ABC abc!", table)).toBe("BCA bca!");
+      expect(substitutionApply("Hello, World!", { H: "J", W: "V" })).toBe(
+        "Jello, Vorld!",
+      );
+      expect(substitutionApply("xyz", table)).toBe("xyz");
+    });
+
+    it("allows lowercase entries in a table", () => {
+      expect(substitutionApply("ABC", { a: "z" })).toBe("ZBC");
     });
   });
 });
