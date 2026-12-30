@@ -52,6 +52,29 @@ import {
 | `autokeyDecrypt(text, key)`   | Function | Decrypt text using the Autokey cipher    |
 | `isAlpha(char)`               | Function | Check if a character is alphabetic       |
 
+## `puzzle-lib/chemistry`
+
+Chemical element data and lookup helpers.
+
+```ts
+import {
+  getElementByNumber,
+  getElementBySymbol,
+  getElementByName,
+} from "puzzle-lib/chemistry";
+
+getElementByNumber(26); // Iron
+getElementBySymbol("fe"); // Iron
+getElementByName("gold"); // Gold
+```
+
+| Export                    | Type     | Description                        |
+| ------------------------- | -------- | ---------------------------------- |
+| `ELEMENTS`                | Array    | All 118 elements                   |
+| `getElementByNumber(n)`   | Function | Look up by atomic number           |
+| `getElementBySymbol(sym)` | Function | Case-insensitive look up by symbol |
+| `getElementByName(name)`  | Function | Case-insensitive look up by name   |
+
 ## `puzzle-lib/common`
 
 Shared types used across multiple modules.

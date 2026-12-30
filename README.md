@@ -79,6 +79,7 @@ const result = solveProvable(decoded, decoded.givens);
 | ----------- | ------------------------ | --------------------------------------------------------- |
 | Braille     | `puzzle-lib/braille`     | Braille encoding/decoding                                 |
 | Cipher      | `puzzle-lib/cipher`      | Caesar, Vigenère, and Autokey ciphers                     |
+| Chemistry   | `puzzle-lib/chemistry`   | Chemical elements and lookup helpers                      |
 | Common      | `puzzle-lib/common`      | Shared types (`EncodingCategory`, `CharacterImage`, etc.) |
 | Conversion  | `puzzle-lib/conversion`  | Character encoding conversion and ASCII/ordinal tables    |
 | Morse       | `puzzle-lib/morse`       | Morse code encoding/decoding                              |
