@@ -71,3 +71,53 @@ export function scoreText(text: string): number {
   }
   return score;
 }
+
+/** Counts overlapping n-grams of letters in text (case-insensitive, non-letters ignored). */
+export function countNgrams(text: string, n: number): Map<string, number> {
+  if (!Number.isInteger(n) || n < 1) {
+    throw new Error("n must be a positive integer");
+  }
+  const letters: string[] = [];
+  for (const c of text.toLowerCase()) {
+    if (isLetter(c)) {
+      letters.push(c);
+    }
+  }
+  const counts = new Map<string, number>();
+  for (let i = 0; i + n <= letters.length; i++) {
+    const gram = letters.slice(i, i + n).join("");
+    counts.set(gram, (counts.get(gram) ?? 0) + 1);
+  }
+  return counts;
+}
+
+/** Returns n-gram occurrences as percentages (0-100) of all n-grams in text. */
+export function ngramFrequencies(text: string, n: number): Map<string, number> {
+  const counts = countNgrams(text, n);
+  let total = 0;
+  for (const count of counts.values()) {
+    total += count;
+  }
+  const frequencies = new Map<string, number>();
+  if (total === 0) {
+    return frequencies;
+  }
+  for (const [gram, count] of counts) {
+    frequencies.set(gram, (count / total) * 100);
+  }
+  return frequencies;
+}
+
+/** Converts a log10-probability from the n-gram tables into a percentage. */
+export function logProbToPercent(logProb: number): number {
+  return Math.pow(10, logProb) * 100;
+}
+
+/** English unigram frequencies in percent, derived from the unigram log-prob table. */
+export const ENGLISH_LETTER_FREQ: Readonly<Record<string, number>> =
+  Object.fromEntries(
+    Object.entries(UNIGRAM_LOG_PROB).map(([letter, logProb]) => [
+      letter,
+      logProbToPercent(logProb),
+    ]),
+  );
