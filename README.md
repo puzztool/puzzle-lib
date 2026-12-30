@@ -42,13 +42,20 @@ vigenereEncrypt("hello", "key"); // 'rijvs'
 ```
 
 ```ts
-import { playfairDecrypt, playfairEncrypt } from "puzzle-lib/cipher";
+import {
+  buildPlayfairGrid,
+  playfairDecrypt,
+  playfairEncrypt,
+} from "puzzle-lib/cipher";
 
 // Playfair encrypt and decrypt with a key square
 playfairEncrypt("Hide the gold in the tree stump", "playfair example");
 // 'BMODZBXDNABEKUDMUIXMMOUVIF'
 playfairDecrypt("BMODZBXDNABEKUDMUIXMMOUVIF", "playfair example");
 // 'HIDETHEGOLDINTHETREXESTUMP'
+
+// The 5x5 key square as rows of letters
+buildPlayfairGrid("playfair example")[0]; // ['P', 'L', 'A', 'Y', 'F']
 ```
 
 ```ts

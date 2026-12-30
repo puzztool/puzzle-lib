@@ -35,6 +35,7 @@ import {
   caesarRotate,
   caesarRotations,
   isAlpha,
+  buildPlayfairGrid,
   playfairDecrypt,
   playfairEncrypt,
   rotateLetter,
@@ -55,6 +56,7 @@ import {
 | `isAlpha(char)`                       | Function | Check if a character is alphabetic       |
 | `playfairEncrypt(text, key, filler?)` | Function | Encrypt text using the Playfair cipher   |
 | `playfairDecrypt(text, key)`          | Function | Decrypt text using the Playfair cipher   |
+| `buildPlayfairGrid(keyword)`          | Function | Build the 5x5 Playfair key square        |
 
 ## `puzzle-lib/common`
 

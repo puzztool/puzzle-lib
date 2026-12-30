@@ -9,4 +9,8 @@ export {
   vigenereEncrypt,
 } from "./cipher.js";
 
-export { playfairDecrypt, playfairEncrypt } from "./playfair.js";
+export {
+  buildPlayfairGrid,
+  playfairDecrypt,
+  playfairEncrypt,
+} from "./playfair.js";

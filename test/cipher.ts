@@ -10,6 +10,7 @@ import {
   isAlpha,
   playfairEncrypt,
   playfairDecrypt,
+  buildPlayfairGrid,
 } from "../src/cipher/index.js";
 
 describe("Cipher", () => {
@@ -163,6 +164,34 @@ describe("Cipher", () => {
       expect(autokeyDecrypt("", "QUEENLY")).toBe("");
     });
   });
+  describe("buildPlayfairGrid", () => {
+    it("builds the 5x5 grid from the keyword", () => {
+      expect(buildPlayfairGrid("playfair example")).toEqual([
+        ["P", "L", "A", "Y", "F"],
+        ["I", "R", "E", "X", "M"],
+        ["B", "C", "D", "G", "H"],
+        ["K", "N", "O", "Q", "S"],
+        ["T", "U", "V", "W", "Z"],
+      ]);
+    });
+
+    it("deduplicates keyword letters and folds J into I", () => {
+      expect(buildPlayfairGrid("aabbcc")).toEqual(buildPlayfairGrid("abc"));
+      const grid = buildPlayfairGrid("jump");
+      expect(grid.flat()).not.toContain("J");
+      expect(grid.flat()).toContain("I");
+      expect(grid[0].slice(0, 4)).toEqual(["I", "U", "M", "P"]);
+    });
+
+    it("works with an empty keyword", () => {
+      const grid = buildPlayfairGrid("");
+      expect(grid).toHaveLength(5);
+      expect(grid.flat()).toHaveLength(25);
+      expect(grid[0]).toEqual(["A", "B", "C", "D", "E"]);
+      expect(grid[4]).toEqual(["V", "W", "X", "Y", "Z"]);
+    });
+  });
+
   describe("playfairEncrypt / playfairDecrypt", () => {
     const KEY = "playfair example";
 

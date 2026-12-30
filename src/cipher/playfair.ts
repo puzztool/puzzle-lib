@@ -4,10 +4,12 @@ const SQUARE_SIZE = 5;
 type GridPosition = { row: number; column: number };
 
 /**
- * Builds the 5x5 Playfair key square: the distinct letters of `key` first
- * (with J folded into I), then the rest of the alphabet in order.
+ * Builds the 5x5 Playfair key square: the distinct letters of `keyword`
+ * first (with J folded into I), then the rest of the alphabet in order.
+ * Returns five rows of five letters, e.g. for drawing the grid next to the
+ * cipher text.
  */
-function buildSquare(key: string): string[][] {
+export function buildPlayfairGrid(keyword: string): string[][] {
   const used = new Set<string>();
   const letters: string[] = [];
 
@@ -23,7 +25,7 @@ function buildSquare(key: string): string[][] {
     letters.push(letter);
   };
 
-  for (const ch of key) {
+  for (const ch of keyword) {
     add(ch);
   }
   for (let i = 0; i < ALPHA_LENGTH; i++) {
@@ -164,7 +166,7 @@ export function playfairEncrypt(
   filler = "X",
 ): string {
   const fillerLetter = assertSingleLetter(filler, "Filler");
-  const square = buildSquare(key);
+  const square = buildPlayfairGrid(key);
   const digraphs = prepareDigraphs(normalizeLetters(text), fillerLetter);
 
   return digraphs
@@ -181,7 +183,7 @@ export function playfairEncrypt(
  * while encrypting are left in place, since removing them would be ambiguous.
  */
 export function playfairDecrypt(text: string, key: string): string {
-  const square = buildSquare(key);
+  const square = buildPlayfairGrid(key);
   const letters = normalizeLetters(text);
   const result: string[] = [];
 
