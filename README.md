@@ -81,6 +81,7 @@ const result = solveProvable(decoded, decoded.givens);
 | Cipher      | `puzzle-lib/cipher`      | Caesar, Vigenère, and Autokey ciphers                     |
 | Common      | `puzzle-lib/common`      | Shared types (`EncodingCategory`, `CharacterImage`, etc.) |
 | Conversion  | `puzzle-lib/conversion`  | Character encoding conversion and ASCII/ordinal tables    |
+| Matrix      | `puzzle-lib/matrix`      | Matrix rotation, transpose, mirror, parse and format      |
 | Morse       | `puzzle-lib/morse`       | Morse code encoding/decoding                              |
 | NATO        | `puzzle-lib/nato`        | NATO phonetic alphabet lookup                             |
 | Naval Flags | `puzzle-lib/naval-flags` | International naval signal flags                          |
